@@ -24,6 +24,7 @@ function setup() {
 
 function draw() {
   background(255);
+  fill(0, 0, 0, 120);
 
   if (frames.length === 0) {
     return;
