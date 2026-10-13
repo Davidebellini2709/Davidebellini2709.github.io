@@ -83,43 +83,44 @@ function drawWords() {
   textAlign(CENTER, CENTER);
   // The text is centered on its position, horizontally and vertically.
 
-  // Ciclo su tutte le scritte della lista
   for (let i = 0; i < words.length; i++) {
-    let w = words[i]; // w = la scritta numero i
+    let w = words[i];
+    // cycle through all the words in the array and draw them on the canvas.
 
-    // Muovo la scritta
     w.x = w.x + w.vx;
     w.y = w.y + w.vy;
+    // how the word moves according to its velocity.
 
-    // Rimbalza sui bordi, come la pallina.
-    // La meta' della larghezza del testo e' circa size * 3.3
     let halfW = w.size * 3.3;
     if (w.x < halfW || w.x > width - halfW) {
       w.vx = w.vx * -1;
     }
     if (w.y < w.size / 2 || w.y > height - w.size / 2) {
       w.vy = w.vy * -1;
+
+      // how the word bounces off the edges of the canvas.
     }
 
-    // Disegno la scritta
     fill(w.col);
     textSize(w.size);
     text("TRI POLOSKI", w.x, w.y);
+    // this draws the text at the position of the word, with its size and color. The text is always "TRI POLOSKI" because I wanted to make a joke about the bear's favorite food, which is salmon, and TRI POLOSKI is a brand of salmon in Italy.
   }
 }
-
-// Disegna tutto l'orso con il centro della testa in (x, y).
-// "yawning" e' true o false: decide se l'orso sbadiglia.
 function drawBear(x, y, yawning) {
   noStroke();
 
-  // Orecchie: prima il cerchio marrone, poi uno piu' chiaro dentro
   fill(130, 85, 50);
   circle(x - 110, y - 120, 80);
   circle(x + 110, y - 120, 80);
   fill(200, 150, 110);
   circle(x - 110, y - 120, 40);
   circle(x + 110, y - 120, 40);
+  // ears
+
+  fill(130, 85, 50);
+  rect(x - 60, y + 20, 120, 80, 40);
+  // body
 
   fill(130, 85, 50);
   circle(x, y, 280);
@@ -151,8 +152,7 @@ function drawBear(x, y, yawning) {
   // Eyes, same function for both.
 }
 
-// Disegna un occhio con il centro in (ex, ey).
-// Se "closed" e' true l'occhio e' chiuso (una riga), altrimenti e' aperto.
+// draw the eyes, if it's yawning they become a line.
 function drawEye(ex, ey, closed) {
   if (closed) {
     stroke(30);
@@ -166,36 +166,34 @@ function drawEye(ex, ey, closed) {
 
     let offsetX = constrain((mouseX - ex) / 10, -12, 12);
     let offsetY = constrain((mouseY - ey) / 10, -12, 12);
-    // The inside of the eye. The pupil moves towards the mouse and constrain() keeps it between -12 and +12 so it doesn't exit the eye.
+    // The pupil moves towards the mouse and constrain() keeps it between -12 and +12.
 
     fill(20);
     circle(ex + offsetX, ey + offsetY, 24);
   }
 }
 
-// ---------- MOUSE E TASTIERA ----------
-
-// Un clic: l'orso parte in una direzione casuale.
+// When the mouse is pressed, the bear's speed changes randomly.
 function mousePressed() {
   speedX = random([-6, -3, 3, 6]);
   speedY = random([-5, -3, 3, 5]);
 }
 
-// Viene eseguita UNA volta quando premo un tasto
+// it starts yawning when the spacebar is pressed, and stops when released. The background color changes randomly from the list, and the song plays while yawning.
 function keyPressed() {
   if (key === " ") {
-    isYawning = true; // inizia lo sbadiglio
-    bgColor = random(backgroundColors); // sfondo di un colore a caso dalla lista
-    song.play(); // parte la musica
-    return false; // evita che la pagina scorra giu' con la barra
+    isYawning = true;
+    bgColor = random(backgroundColors);
+    song.play();
+    return false;
   }
 }
 
-// Viene eseguita UNA volta quando lascio un tasto
+// When the spacebar is released, the bear stops yawning and the music pauses.
 function keyReleased() {
   if (key === " ") {
-    isYawning = false; // finito di sbadigliare, l'orso riparte
-    song.pause(); // la musica si ferma
-    words = []; // svuoto la lista: le scritte spariscono
+    isYawning = false;
+    song.pause();
+    words = [];
   }
 }
