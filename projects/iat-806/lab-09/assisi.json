@@ -1,0 +1,1608 @@
+{
+  "meta": {
+    "titolo": "Storie di San Francesco – Basilica Superiore di Assisi",
+    "versione": "0.2",
+    "nota": "Database curato a mano. Ogni affermazione rimanda a una fonte in 'bibliografia'. Le voci con da_verificare=true vanno controllate prima dell'uso pubblico. Le posizioni (parete/campata) sono indicative.",
+    "abbreviazioni_fonti_testuali": {
+      "LM": "Bonaventura da Bagnoregio, Legenda Maior (1260-63; biografia ufficiale dal 1266). 'LM 1,1' = capitolo 1, paragrafo 1. 'LM Mir.' = parte sui miracoli postumi.",
+      "1C": "Tommaso da Celano, Vita prima (1228-29)",
+      "2C": "Tommaso da Celano, Vita seconda (1246-47)",
+      "3C": "Tommaso da Celano, Trattato dei miracoli (1252-53)",
+      "3Comp": "Leggenda dei tre compagni",
+      "AP": "Anonimo Perugino",
+      "LP": "Leggenda Perugina",
+      "Fior": "Fioretti di san Francesco"
+    },
+    "bibliografia": {
+      "milizia": {
+        "rif": "U. M. Milizia, analisi delle 28 scene di Assisi (letture compositive e rimandi alle fonti)",
+        "url": "https://digilander.libero.it/baraballo/umilizia/giottoinglese.html"
+      },
+      "frugoni_einaudi": {
+        "rif": "C. Frugoni, estratto Einaudi sulle Storie di san Francesco (scena I)",
+        "url": "https://www.einaudi.it/content/uploads/2026/05/frugoni-francesco.pdf"
+      },
+      "commons": {
+        "rif": "Wikimedia Commons, Saint Francis cycle in the Upper Church of San Francesco at Assisi",
+        "url": "https://commons.wikimedia.org/wiki/Saint_Francis_cycle_in_the_Upper_Church_of_San_Francesco_at_Assisi"
+      },
+      "zeri": {
+        "rif": "Fondazione Zeri, catalogo: schede delle Storie di san Francesco (bibl. Zanardi 1996, 2002)",
+        "url": "https://catalogo.fondazionezeri.unibo.it/entry/work/1174/%22Giotto%22%2C%20Apparizione%20di%20san%20Francesco%20d%27Assisi%20su%20un%20carro%20di%20fuoco"
+      },
+      "sigec": {
+        "rif": "Catalogo ICCD/SIGEC, scheda sul Maestro della Santa Cecilia (attribuzione di Frey, 1903)",
+        "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD16020403"
+      },
+      "keytoumbria": {
+        "rif": "Key to Umbria, Assisi: St Francis in art (ordine di lettura, tituli)",
+        "url": "https://keytoumbria.com/Assisi/St_Francis_Art.html"
+      },
+      "frugoni_demone": {
+        "rif": "Notizia della scoperta di C. Frugoni (2011), arte.it",
+        "url": "https://arte.it/notizie/perugia/sensazionale-scoperta-ad-assisi-negli-affreschi-di-giotto-7204"
+      },
+      "thehistoryofart_greccio": {
+        "rif": "The History of Art, Presepe di Greccio",
+        "url": "https://www.thehistoryofart.org/it/giotto/presepe-di-greccio/"
+      },
+      "finestre_greccio": {
+        "rif": "Finestre sull'Arte, Il presepe di Greccio secondo Giotto",
+        "url": "https://www.finestresullarte.info/opere-e-artisti/il-presepe-di-greccio-di-san-francesco-secondo-giotto"
+      },
+      "lanazione_1997": {
+        "rif": "La Nazione, almanacco 26 settembre (terremoto 1997)",
+        "url": "https://www.lanazione.it/cronaca/almanacco-26-settembre-0466b4c1"
+      },
+      "digitalia_basile": {
+        "rif": "G. Basile, Il digitale nel restauro: ricomposizione dei frammenti del San Matteo di Cimabue, DigItalia",
+        "url": "https://digitalia.cultura.gov.it/article/download/265/2044"
+      },
+      "unifi_cronologia": {
+        "rif": "Università di Firenze, materiali didattici sulla Basilica di Assisi (cronologia)",
+        "url": "https://e-l.unifi.it/mod/resource/view.php?id=382046"
+      },
+      "edatlas": {
+        "rif": "De Agostini/Edatlas, Il movimento francescano e la rivoluzione nell'arte",
+        "url": "https://edatlas.it/it/contenuti-digitali/documenti/4cbf5f5f-c169-4f5c-ba71-3eb04dfca4a7"
+      },
+      "lonelyplanet_tomba": {
+        "rif": "Lonely Planet, Tomb of St Francis",
+        "url": "https://www.lonelyplanet.com/points-of-interest/tomb-of-st-francis/1383006"
+      },
+      "lonelyplanet_superiore": {
+        "rif": "Lonely Planet, Basilica Superiore",
+        "url": "https://www.lonelyplanet.com/italy/umbria-and-le-marche/assisi/attractions/tomb-of-st-francis/a/poi-sig/1383006/360083"
+      },
+      "avvenire_tomba": {
+        "rif": "Avvenire, La tomba di san Francesco",
+        "url": "https://www.avvenire.it/multimedia/la-tomba-di-san-francesco_76639"
+      },
+      "blitz_tomba": {
+        "rif": "Blitz Quotidiano, restauro della tomba di San Francesco",
+        "url": "https://archivio.blitzquotidiano.it/arte/assisi-restauro-tomba-san-francesco-818218"
+      },
+      "nuovabq_ostensione": {
+        "rif": "La Nuova Bussola Quotidiana, ostensione del corpo di san Francesco (2026)",
+        "url": "https://lanuovabq.it/it/pdf/assisi-si-prepara-allostensione-del-corpo-di-san-francesco"
+      },
+      "citterio_unimi": {
+        "rif": "C. Citterio, Doctor Virtualis (Univ. di Milano), sulla Legenda maior",
+        "url": "https://riviste.unimi.it/index.php/DoctorVirtualis/article/download/76/128/347"
+      },
+      "ilpost_1997": {
+        "rif": "Il Post, Il terremoto in Umbria, 20 anni fa",
+        "url": "https://www.ilpost.it/2017/09/26/terremoto-umbria-1997/"
+      },
+      "frugoni_mantegna": {
+        "rif": "Harvard Italian News Clicks (dal Corriere), il diavolo nella nuvola di Giotto",
+        "url": "https://italiannewsclicks.fas.harvard.edu/2011/11/08/in-quella-nuvola-di-giotto-e-nascosto-il-diavolo"
+      },
+      "commons_foto": {
+        "rif": "Wikimedia Commons: fotografie degli affreschi (PD-Art). Il riuso può essere limitato in alcune giurisdizioni.",
+        "url": "https://commons.wikimedia.org/wiki/Saint_Francis_cycle_in_the_Upper_Church_of_San_Francesco_at_Assisi"
+      }
+    }
+  },
+  "contesto": [
+    {
+      "id": "ciclo",
+      "titolo": "Il ciclo delle 28 Storie",
+      "testo": "Le 28 scene occupano il registro inferiore della navata della Basilica Superiore. Si leggono in senso orario: si parte dalla parete destra (nord, per chi entra dalla porta principale) vicino al transetto, si arriva all'ingresso, si passa sulla controfacciata (scene 14 e 15, ai lati della porta) e si torna verso l'altare lungo la parete sinistra. Ogni riquadro misura circa 270 x 230 cm. Sotto ogni scena c'è una didascalia (titulus) che parafrasa la Legenda Maior di Bonaventura.",
+      "fonti": ["keytoumbria", "milizia", "commons"],
+      "keywords_en": "cycle order read how many scenes series"
+    },
+    {
+      "id": "datazione",
+      "titolo": "Quando fu dipinto",
+      "testo": "La datazione è discussa: le proposte più comuni stanno negli anni '90 del Duecento, fino al 1300 circa (Commons indica 1297-1300). Un indizio interno: nella scena 1 la torre del Palazzo del Capitano del Popolo appare incompiuta, e fu completata nel 1305, quindi la scena fu dipinta prima.",
+      "fonti": ["commons", "frugoni_einaudi"],
+      "keywords_en": "when date dated year old century"
+    },
+    {
+      "id": "questione_giottesca",
+      "titolo": "La questione giottesca: è davvero Giotto?",
+      "testo": "La tradizione attribuisce il ciclo a Giotto, ma dal 1912 molti storici dell'arte lo contestano. I registri contabili del convento dell'epoca andarono distrutti intorno al 1800, quindi mancano documenti decisivi. Oggi si pensa che abbiano lavorato almeno tre pittori: il Maestro della Leggenda di San Francesco (probabile capo-cantiere), il Maestro delle Esequie di San Francesco e il Maestro della Santa Cecilia; alcuni studiosi difendono ancora la paternità di Giotto e bottega. Sullo sfondo c'è la scuola romana di Pietro Cavallini, più naturalistica dello stile toscano bizantineggiante. La guida deve presentare le posizioni, non scegliere.",
+      "fonti": ["commons"],
+      "keywords_en": "who painted painter paint artist giotto attribution masters made"
+    },
+    {
+      "id": "maestro_santa_cecilia",
+      "titolo": "Il Maestro della Santa Cecilia",
+      "testo": "Pittore anonimo che prende il nome dalla tavola con Santa Cecilia e storie della sua vita (Uffizi). Nel 1903 Frey riconobbe la sua mano nelle ultime tre scene del ciclo (26, 27, 28). La scena 1 viene collegata per stile e tecnica allo stesso cantiere delle tre scene finali.",
+      "fonti": ["sigec", "frugoni_einaudi"],
+      "keywords_en": "master saint cecilia last scenes painter"
+    },
+    {
+      "id": "fonti_testuali",
+      "titolo": "Le fonti scritte dietro le immagini",
+      "testo": "La fonte principale è la Legenda Maior di Bonaventura da Bagnoregio (1260-63), dichiarata nel 1266 unica biografia ufficiale. Le didascalie sotto le scene la parafrasano. Molti episodi compaiono già nelle vite di Tommaso da Celano. Spesso il pittore aggiunge o cambia qualcosa rispetto al testo (angeli, frati testimoni, ambientazioni): sono questi scarti a rendere interessante il confronto.",
+      "fonti": ["milizia", "keytoumbria"],
+      "keywords_en": "source sources text bonaventure legend written"
+    },
+    {
+      "id": "terremoto_1997",
+      "titolo": "Il terremoto del 1997",
+      "testo": "Il 26 settembre 1997 il terremoto fece crollare la volta della Basilica Superiore in due punti, distruggendo circa 130 metri quadrati di affreschi, tra cui la vela con San Girolamo (attribuita da alcuni al giovane Giotto) e quella con San Matteo dalla serie degli Evangelisti di Cimabue. Morirono due frati e due tecnici della Soprintendenza. Migliaia di frammenti furono catalogati e ricomposti, anche con strumenti di ricomposizione assistita al computer: la vela di San Girolamo fu ricollocata nel 2002, quella di San Matteo nel 2006. Le 28 scene della navata non furono il danno principale: il crollo riguardò le volte.",
+      "fonti": ["lanazione_1997", "digitalia_basile"],
+      "keywords_en": "earthquake 1997 collapse vault damage restoration"
+    },
+    {
+      "id": "cimabue_transetto",
+      "titolo": "Cimabue nel transetto",
+      "testo": "Nel transetto e nell'abside lavorò Cimabue. La sua grande Crocifissione appare oggi quasi come un negativo fotografico, perché i pigmenti a base di biacca (bianco di piombo) si sono alterati e scuriti.",
+      "fonti": [],
+      "da_verificare": true,
+      "keywords_en": "cimabue transept crucifixion negative"
+    },
+    {
+      "id": "immagini_diritti",
+      "titolo": "Uso delle immagini",
+      "testo": "Gli affreschi sono di pubblico dominio come opere, ma le fotografie della Basilica possono avere restrizioni: per usi pubblici o commerciali vanno chiesti i permessi al Sacro Convento.",
+      "fonti": [],
+      "da_verificare": true,
+      "keywords_en": "photos rights copyright images"
+    },
+    {
+      "id": "francesco_vita",
+      "titolo": "Francesco: date essenziali",
+      "testo": "Francesco d'Assisi visse tra il 1181/82 e il 1226. Morì il 4 ottobre 1226 alla Porziuncola, presso Santa Maria degli Angeli. Fu proclamato santo il 16 luglio 1228; il 25 maggio 1230 il suo corpo fu trasferito dalla chiesa di San Giorgio alla nuova basilica. Il 4 ottobre è la sua festa.",
+      "fonti": ["unifi_cronologia", "blitz_tomba"],
+      "keywords_en": "francis life born died death canonized saint who was"
+    },
+    {
+      "id": "basilica_storia",
+      "titolo": "Come nacque la basilica",
+      "testo": "Il colle dove sorge la basilica era chiamato 'Colle dell'inferno', perché vi si eseguivano le condanne a morte. Nel 1227 fu donato a papa Gregorio IX, che decise di costruirvi una chiesa per il corpo di Francesco. Il giorno dopo la canonizzazione (1228) il papa pose la prima pietra. La basilica ha due chiese sovrapposte: l'Inferiore, più antica, e la Superiore, consacrata nel 1253. Curiosità: l'abside è rivolta a ovest invece che a est come di consueto.",
+      "fonti": [
+        "avvenire_tomba",
+        "edatlas",
+        "lonelyplanet_superiore",
+        "unifi_cronologia"
+      ],
+      "keywords_en": "basilica built building history hill church two churches"
+    },
+    {
+      "id": "tomba",
+      "titolo": "La tomba nascosta",
+      "testo": "Nel 1230 frate Elia nascose il corpo di Francesco in un sarcofago di pietra dentro un pilastro, per proteggerlo da furti di reliquie. Il luogo esatto rimase ignoto per quasi sei secoli: la tomba fu ritrovata solo nel 1818, dopo 52 giorni di scavi segreti, e la cripta fu costruita in seguito. Una lampada votiva sulla tomba è alimentata con l'olio offerto ogni anno, a turno, dalle Regioni italiane. Nel 2026, per l'ottavo centenario della morte, il corpo è stato esposto ai fedeli dal 22 febbraio al 22 marzo.",
+      "fonti": ["blitz_tomba", "lonelyplanet_tomba", "nuovabq_ostensione"],
+      "keywords_en": "tomb body buried grave hidden crypt relics"
+    },
+    {
+      "id": "legenda_maior",
+      "titolo": "Una biografia che cancellò le altre",
+      "testo": "Bonaventura da Bagnoregio, ministro generale dei francescani, scrisse la Legenda Maior su incarico del capitolo di Narbona (1260). Nel 1266 il capitolo generale di Parigi ordinò di distruggere tutte le biografie precedenti: da allora l'immagine ufficiale di Francesco fu quella di Bonaventura. È per questo che gli affreschi seguono il suo testo e le didascalie lo parafrasano.",
+      "fonti": ["citterio_unimi", "keytoumbria"],
+      "keywords_en": "bonaventure legenda maior biography biographies destroyed"
+    },
+    {
+      "id": "fuori_archivio",
+      "titolo": "Cosa la guida non sa",
+      "testo": "L'archivio non contiene orari, biglietti, regole di visita né informazioni aggiornate: per quelle bisogna consultare il sito ufficiale della Basilica. Non contiene neppure le opere della Basilica Inferiore, se non in questa scheda.",
+      "fonti": [],
+      "keywords_en": "tickets opening hours visit times"
+    }
+  ],
+  "scene": [
+    {
+      "numero": 1,
+      "titolo": "Omaggio di un uomo semplice",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 1,
+        "nota": "prima campata dal transetto"
+      },
+      "attribuzione": {
+        "proposta": "Maestro della Santa Cecilia (stesso cantiere delle scene 26-28)",
+        "certezza": "media"
+      },
+      "fonti_testuali": ["LM 1,1"],
+      "episodio": "Ad Assisi un uomo molto semplice stende il proprio mantello a terra davanti al giovane Francesco, come se intuisse la sua futura santità.",
+      "dettagli": [
+        {
+          "id": "tempio_minerva",
+          "nome": "Il Tempio di Minerva",
+          "dove": "sfondo, al centro",
+          "descrizione": "È la piazza principale di Assisi, sull'antico foro romano. Il tempio (I secolo a.C.) ha in realtà sei colonne, ma qui ne ha cinque, con una colonna proprio al centro. Il frontone con il rosone sorretto da due angeli è un'aggiunta del pittore, per 'aggiornare' l'edificio al gusto dell'epoca. Viene considerata una delle prime vedute urbane realistiche e riconoscibili del Medioevo.",
+          "fonti": ["frugoni_einaudi", "milizia"]
+        },
+        {
+          "id": "torre_incompiuta",
+          "nome": "La torre incompiuta",
+          "dove": "sfondo, accanto al tempio",
+          "descrizione": "Accanto al tempio c'è il Palazzo del Capitano del Popolo. La sua torre, terminata nel 1305, qui appare ancora incompiuta: è un indizio che la scena fu dipinta prima di quella data.",
+          "fonti": ["frugoni_einaudi"]
+        },
+        {
+          "id": "grate_carcere",
+          "nome": "Le grate alle finestrelle",
+          "dove": "edificio sul retro",
+          "descrizione": "Il portico del tempio serviva da aula di giustizia; nell'edificio dietro c'erano la residenza del podestà e il carcere comunale, riconoscibile dalle grate.",
+          "fonti": ["frugoni_einaudi"]
+        },
+        {
+          "id": "abito_blu",
+          "nome": "L'abito blu di Francesco",
+          "dove": "figura centrale",
+          "descrizione": "Francesco ha già l'aureola, ma veste di un blu intenso, un colore costoso: è ancora il figlio del mercante attratto dal lusso, all'inizio della conversione. L'aureola serve a riconoscere il protagonista anche prima della santità.",
+          "fonti": ["frugoni_einaudi"]
+        },
+        {
+          "id": "testimoni",
+          "nome": "Amici e anziani",
+          "dove": "ai lati",
+          "descrizione": "Due amici eleganti, con fodere di pelliccia di vaio e capelli a boccoli, sorridono divertiti; due anziani dai capelli lunghi e sciolti guardano accigliati, disapprovando il figlio di mercante che vive da nobile.",
+          "fonti": ["frugoni_einaudi"]
+        },
+        {
+          "id": "gerusalemme",
+          "nome": "Un'eco dell'ingresso a Gerusalemme",
+          "dove": "il mantello a terra",
+          "descrizione": "Il mantello steso ricorda l'ingresso di Cristo a Gerusalemme (Luca 19,36), che apre la Passione: la conversione di Francesco viene presentata come l'inizio di un cammino simile a quello di Cristo.",
+          "fonti": ["frugoni_einaudi"]
+        }
+      ],
+      "titolo_en": "Homage of a Simple Man",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -01- - Homage of a Simple Man.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-01.jpg"
+      },
+      "keywords_en": "homage simple man cloak mantle ground temple minerva columns tower square town blue rich young"
+    },
+    {
+      "numero": 2,
+      "titolo": "Dono del mantello a un povero cavaliere",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 1
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 1,2", "2C 5", "3Comp 6"],
+      "episodio": "Francesco incontra un cavaliere nobile ma caduto in povertà e gli dona il proprio mantello.",
+      "dettagli": [
+        {
+          "id": "due_colline",
+          "nome": "Le due colline",
+          "dove": "sfondo",
+          "descrizione": "Il paesaggio è diviso da due alture: a sinistra una città rocciosa e affollata, a destra una collina più dolce con una chiesa. Francesco sta in mezzo, come a un bivio: si lascia alle spalle la città ricca per una vita austera.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "cavallo",
+          "nome": "Il cavallo che china la testa",
+          "dove": "a sinistra",
+          "descrizione": "La testa piegata del cavallo fa eco alla schiena curva del cavaliere povero; il cavallo resta sulla vecchia strada.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "colori",
+          "nome": "Freddo e caldo",
+          "dove": "tutta la scena",
+          "descrizione": "Francesco e il cielo sono in toni freddi, il cavaliere e il cavallo in toni caldi.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "St Francis Giving his Mantle to a Poor Man",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -02- - St Francis Giving his Mantle to a Poor Man.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-02.jpg"
+      },
+      "keywords_en": "cloak mantle gift give poor knight horse hills landscape"
+    },
+    {
+      "numero": 3,
+      "titolo": "Sogno del palazzo pieno d'armi",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 1
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 1,3", "1C 6", "2C 6", "3Comp 5", "AP 5"],
+      "episodio": "In sogno Cristo mostra a Francesco un palazzo pieno di armi segnate dalla croce, destinate a lui e ai suoi cavalieri.",
+      "dettagli": [
+        {
+          "id": "dormiente",
+          "nome": "Francesco che dorme",
+          "dove": "in basso",
+          "descrizione": "Francesco dorme con la testa appoggiata alla mano; Cristo in piedi accanto al letto forma con lui un triangolo. La tenda è arrotolata attorno al pilastro del baldacchino del letto.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "palazzo",
+          "nome": "Il palazzo a doppio punto di vista",
+          "dove": "parte superiore",
+          "descrizione": "La parte bassa del palazzo, massiccia, con portico e loggia, è vista dall'alto; la parte alta, a torre, è vista dal basso.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "sposa_assente",
+          "nome": "Cosa manca",
+          "dove": "-",
+          "descrizione": "Una delle vite di Celano parla anche di una sposa nel sogno: il pittore la omette e segue Bonaventura.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Dream of the Palace",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -03- - Dream of the Palace.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-03.jpg"
+      },
+      "keywords_en": "dream palace weapons arms shields castle sleep sleeping bed christ"
+    },
+    {
+      "numero": 4,
+      "titolo": "Preghiera a San Damiano (il Crocifisso parla)",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 2,1", "2C 10", "3Comp 13", "3C 2"],
+      "episodio": "Mentre prega nella chiesetta di San Damiano, Francesco sente il Crocifisso dirgli di riparare la sua casa che va in rovina.",
+      "dettagli": [
+        {
+          "id": "chiesa_rovina",
+          "nome": "La chiesa in rovina",
+          "dove": "centro",
+          "descrizione": "L'architrave è spezzato e il tetto è aperto sul cielo: la rovina materiale annuncia il compito di 'riparare la Chiesa'.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "proporzioni",
+          "nome": "Un Francesco troppo grande",
+          "dove": "in basso a sinistra",
+          "descrizione": "Francesco inginocchiato è enorme rispetto alle navate; lo spazio del Crocifisso, a destra, ha altezza doppia. Una croce ideale divide il riquadro in quattro parti.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "altare",
+          "nome": "L'altare storto",
+          "dove": "a destra",
+          "descrizione": "I lati dell'altare non sono paralleli: la prospettiva è ancora intuitiva.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Miracle of the Crucifix",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -04- - Miracle of the Crucifix.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-04.jpg"
+      },
+      "keywords_en": "san damiano crucifix cross speaks talks ruined ruins church prayer praying"
+    },
+    {
+      "numero": 5,
+      "titolo": "Rinuncia agli averi",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 2,4", "1C 15", "2C 12", "3Comp 19", "AP 8"],
+      "episodio": "Davanti al vescovo e alla città, Francesco restituisce al padre Pietro di Bernardone anche i vestiti e resta nudo.",
+      "dettagli": [
+        {
+          "id": "padre",
+          "nome": "Il padre con le vesti",
+          "dove": "a sinistra",
+          "descrizione": "Pietro di Bernardone tiene in mano gli abiti del figlio.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "vescovo",
+          "nome": "Il vescovo che copre Francesco",
+          "dove": "a destra",
+          "descrizione": "Il vescovo copre Francesco nudo con il proprio manto, guardando altrove.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "mano_dio",
+          "nome": "La mano dal cielo",
+          "dove": "in alto",
+          "descrizione": "Dal grande cielo azzurro sbuca una mano benedicente rivolta verso il gruppo del clero.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "due_gruppi",
+          "nome": "Laici contro clero",
+          "dove": "tutta la scena",
+          "descrizione": "I cittadini stanno a sinistra, il clero a destra; i due edifici sullo sfondo divergono e spaccano la scena. Tra la folla ci sono bambini, ma nessuna donna.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Renunciation of Wordly Goods",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -05- - Renunciation of Wordly Goods.jpg",
+        "nome_verificato": true,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-05.jpg"
+      },
+      "keywords_en": "renunciation renounce father clothes naked bishop hand god money"
+    },
+    {
+      "numero": 6,
+      "titolo": "Sogno di Innocenzo III",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 3,10", "2C 17", "3Comp 51"],
+      "episodio": "Papa Innocenzo III sogna la basilica del Laterano che crolla, sorretta da un piccolo frate: è Francesco.",
+      "dettagli": [
+        {
+          "id": "primo_saio",
+          "nome": "Il primo saio",
+          "dove": "a sinistra",
+          "descrizione": "È la prima scena in cui Francesco compare con saio, tonsura e barba.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "piede_portico",
+          "nome": "Il piede sul portico",
+          "dove": "a sinistra, in basso",
+          "descrizione": "Il piede di Francesco poggia in modo poco logico sul portico della chiesa che sta reggendo; il tetto è storto e la chiesa invade il cielo.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "papa_dorme",
+          "nome": "Il papa addormentato",
+          "dove": "a destra",
+          "descrizione": "Il papa dorme con tiara e manto, vegliato da due servitori barbuti, modellati con cura.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Dream of Innocent III",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -06- - Dream of Innocent III.jpg",
+        "nome_verificato": true,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-06.jpg"
+      },
+      "keywords_en": "pope innocent dream lateran church falling collapsing holds supports"
+    },
+    {
+      "numero": 7,
+      "titolo": "Approvazione della Regola",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 3
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 3,10", "1C 33", "2C 17", "3Comp 51", "AP 36"],
+      "episodio": "Il papa approva la prima Regola e affida ai frati la missione di predicare la penitenza.",
+      "dettagli": [
+        {
+          "id": "dodici_frati",
+          "nome": "I dodici frati",
+          "dove": "a sinistra",
+          "descrizione": "I frati inginocchiati, tutti tonsurati, sono dodici compreso Francesco; il papa lo benedice e gli porge una pergamena.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "cardinale_rosso",
+          "nome": "Il cardinale in rosso",
+          "dove": "a destra, accanto al papa",
+          "descrizione": "Tra i prelati spicca un cardinale con il mantello rosso.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "spazio",
+          "nome": "Uno spazio chiuso",
+          "dove": "architettura",
+          "descrizione": "Tre pareti, un'arcata e un soffitto a cassettoni creano una stanza unitaria; le pareti laterali convergono e anticipano, senza raggiungerla, la prospettiva rinascimentale.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Confirmation of the Rule",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -07- - Confirmation of the Rule.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-07.jpg"
+      },
+      "keywords_en": "rule approval approve pope friars twelve scroll cardinal"
+    },
+    {
+      "numero": 8,
+      "titolo": "Visione del carro di fuoco",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 3,
+        "nota": "terza campata dal transetto (Zeri)"
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 4,4", "1C 47"],
+      "episodio": "A Rivotorto, mentre Francesco è lontano, i frati lo vedono passare sopra la casa su un carro di fuoco.",
+      "dettagli": [
+        {
+          "id": "carro",
+          "nome": "Il carro",
+          "dove": "in alto",
+          "descrizione": "La fonte parla di un globo luminoso; il pittore mostra Francesco ben visibile sul carro, il cui fronte è a forma di V. Il carro passa sopra la casa, non attorno.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "portico",
+          "nome": "La casa ridotta a portico",
+          "dove": "in basso",
+          "descrizione": "Il tugurio diventa un portico aperto: alcuni frati dormono, altri si svegliano e chiamano i compagni.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Vision of the Flaming Chariot",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -08- - Vision of the Flaming Chariot.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-08.jpg"
+      },
+      "keywords_en": "chariot fire flaming vision friars sleeping"
+    },
+    {
+      "numero": 9,
+      "titolo": "Visione dei troni",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 3
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 6,6", "2C 122-123", "LP 23"],
+      "episodio": "Un compagno di Francesco vede in cielo dei troni gloriosi; il più alto, un tempo di un angelo caduto, è riservato all'umile Francesco.",
+      "dettagli": [
+        {
+          "id": "cinque_troni",
+          "nome": "I cinque troni",
+          "dove": "in alto",
+          "descrizione": "Cinque troni fluttuano su un fondo azzurro uniforme.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "angelo_aggiunto",
+          "nome": "L'angelo che indica",
+          "dove": "in alto",
+          "descrizione": "Un angelo indica il trono centrale e Francesco. Le fonti scritte non parlano di un angelo: è un'aggiunta del pittore.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "altare",
+          "nome": "L'altare con baldacchino",
+          "dove": "in basso",
+          "descrizione": "Un piccolo altare con baldacchino e dei gradini suggeriscono una chiesa, dove Francesco prega inginocchiato. L'altare è disegnato con una prospettiva diversa dai troni.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Vision of the Thrones",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -09- - Vision of the Thrones.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-09.jpg"
+      },
+      "keywords_en": "thrones throne heaven angel vision"
+    },
+    {
+      "numero": 10,
+      "titolo": "Cacciata dei diavoli da Arezzo",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega; probabilmente più mani (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 6,9", "2C 108", "LP 81"],
+      "episodio": "Arezzo è dilaniata da lotte interne; Francesco ordina a frate Silvestro di cacciare i demoni dalla città, e torna la pace.",
+      "dettagli": [
+        {
+          "id": "demoni",
+          "nome": "I demoni",
+          "dove": "sopra la città",
+          "descrizione": "I demoni hanno ali da pipistrello e zampe da gallina. Lo stile dei demoni è più arcaico del resto: segno che più mani lavorarono alla scena.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "silvestro",
+          "nome": "Frate Silvestro",
+          "dove": "davanti alle mura",
+          "descrizione": "Silvestro grida dalle mura per scacciare i demoni; uno sguardo in diagonale collega Francesco ai demoni.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "citta",
+          "nome": "La città",
+          "dove": "a destra",
+          "descrizione": "Mura curve, case ammassate e gente alle finestre danno una profondità ancora limitata. Una striscia verticale di cielo e la linea delle mura formano una croce.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Exorcism of the Demons at Arezzo",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -10- - Exorcism of the Demons at Arezzo.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-10.jpg"
+      },
+      "keywords_en": "arezzo devils demons devil city expel bats walls"
+    },
+    {
+      "numero": 11,
+      "titolo": "Prova del fuoco davanti al Sultano",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 9,8", "1C 57", "Fior 24"],
+      "episodio": "Davanti al sultano d'Egitto, Francesco si offre di entrare nel fuoco per dimostrare la verità della fede; i sacerdoti del sultano si tirano indietro.",
+      "dettagli": [
+        {
+          "id": "fuoco",
+          "nome": "Il fuoco al centro",
+          "dove": "centro",
+          "descrizione": "Francesco indica il fuoco e se stesso; la mano aperta del sultano, gli sguardi dei sacerdoti e il fuoco formano un triangolo.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "sacerdoti",
+          "nome": "I sacerdoti in fuga",
+          "dove": "a destra, in un angolo",
+          "descrizione": "I sacerdoti sono schiacciati in un angolo, a suggerire la fuga.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "sultano",
+          "nome": "Il sultano",
+          "dove": "centro-sinistra",
+          "descrizione": "Il sultano è in trono con un apparato regale. L'architettura si divide in due blocchi (tribuna e baldacchino) orientati in modo diverso, per tre gruppi di figure.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "St Francis before the Sultan (Trial by Fire)",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -11- - St Francis before the Sultan (Trial by Fire).jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-11.jpg"
+      },
+      "keywords_en": "sultan fire trial priests egypt flames"
+    },
+    {
+      "numero": 12,
+      "titolo": "Estasi di San Francesco",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 10,4", "2C 95"],
+      "episodio": "Mentre prega, Francesco viene visto sollevato da terra, avvolto da una nube luminosa.",
+      "dettagli": [
+        {
+          "id": "nube",
+          "nome": "La nube",
+          "dove": "centro",
+          "descrizione": "Francesco è sollevato con le braccia aperte a croce, dentro una nube bianca e luminosa con quattro pennacchi rivolti in alto.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "cristo",
+          "nome": "Cristo nascosto",
+          "dove": "in alto a destra",
+          "descrizione": "Cristo benedicente compare in alto a destra, in parte coperto da un disco luminoso. Una diagonale collega Cristo, Francesco e i frati.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "frati",
+          "nome": "I quattro testimoni",
+          "dove": "in basso a sinistra",
+          "descrizione": "Quattro frati assistono alla scena.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Ecstasy of St Francis",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -12- - Ecstasy of St Francis.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-12.jpg"
+      },
+      "keywords_en": "ecstasy levitation levitating cloud floating christ"
+    },
+    {
+      "numero": 13,
+      "titolo": "Presepe di Greccio",
+      "posizione": {
+        "parete": "destra (nord)",
+        "campata": 4,
+        "nota": "ultima scena della parete, vicino all'ingresso"
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 10,7", "1C 84", "1C 87"],
+      "episodio": "La notte di Natale del 1223 a Greccio, Francesco allestisce una mangiatoia con il bue e l'asino; un presente vede un bambino vero nella mangiatoia.",
+      "dettagli": [
+        {
+          "id": "croce_retro",
+          "nome": "La croce vista da dietro",
+          "dove": "in alto, sopra il tramezzo",
+          "descrizione": "Sopra il tramezzo (iconostasi) una grande croce dipinta è inclinata verso la navata e la vediamo dal retro: si vede la struttura di legno. Noi spettatori siamo dentro il presbiterio, dalla parte riservata al clero.",
+          "fonti": ["thehistoryofart_greccio", "milizia"]
+        },
+        {
+          "id": "chiesa_non_grotta",
+          "nome": "Una chiesa, non una grotta",
+          "dove": "ambientazione",
+          "descrizione": "Il pittore sposta l'episodio dentro una chiesa, davanti al presbiterio, che ricorda la Basilica Inferiore di Assisi. Ci sono candele accese, un altare con ciborio, un leggio con un codice aperto a cui è attaccato un foglio con sigilli.",
+          "fonti": ["finestre_greccio", "milizia"]
+        },
+        {
+          "id": "donne",
+          "nome": "Le donne oltre il tramezzo",
+          "dove": "sullo sfondo, alla porta",
+          "descrizione": "Le donne guardano da dietro il tramezzo: i laici, e soprattutto le donne, restavano fuori dal presbiterio.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "animali",
+          "nome": "Il bue e l'asino",
+          "dove": "in basso",
+          "descrizione": "Gli animali sono piccolissimi, quasi giocattoli, accanto a una mangiatoia a forma di cassa decorata.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "francesco_diacono",
+          "nome": "Francesco diacono",
+          "dove": "in basso",
+          "descrizione": "Francesco, vestito da diacono, è inginocchiato e tiene il Bambino.",
+          "fonti": ["milizia", "finestre_greccio"]
+        }
+      ],
+      "titolo_en": "Institution of the Crib at Greccio",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -13- - Institution of the Crib at Greccio.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-13.jpg"
+      },
+      "keywords_en": "greccio crib nativity christmas manger cross backwards behind women ox donkey baby child"
+    },
+    {
+      "numero": 14,
+      "titolo": "Miracolo della fonte",
+      "posizione": {
+        "parete": "controfacciata",
+        "campata": null,
+        "nota": "a lato della porta d'ingresso"
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 7,12", "2C 46", "3C 15"],
+      "episodio": "Durante una salita in montagna, Francesco prega e fa sgorgare acqua dalla roccia per un contadino che sta morendo di sete.",
+      "dettagli": [
+        {
+          "id": "contadino",
+          "nome": "Il contadino che beve",
+          "dove": "a destra, in basso",
+          "descrizione": "Il contadino si china a bere tra le rocce, in un triangolo di pietra.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "montagne",
+          "nome": "Le montagne a V",
+          "dove": "sfondo",
+          "descrizione": "Due montagne aprono il cielo a V; le rocce sono spigolose, con pareti verticali scure, e un sentiero in diagonale indica la salita.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "francesco_alto",
+          "nome": "Francesco più in alto",
+          "dove": "centro",
+          "descrizione": "Francesco prega in ginocchio a braccia alzate, eppure è più in alto dei due frati testimoni in piedi.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Miracle of the Spring",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -14- - Miracle of the Spring.jpg",
+        "nome_verificato": true,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-14.jpg"
+      },
+      "keywords_en": "spring water thirsty peasant drinking drink mountain rock miracle"
+    },
+    {
+      "numero": 15,
+      "titolo": "Predica agli uccelli",
+      "posizione": {
+        "parete": "controfacciata",
+        "campata": null,
+        "nota": "a lato della porta d'ingresso"
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 12,3", "1C 58", "3C 20", "Fior 16"],
+      "episodio": "Vicino a Bevagna Francesco predica agli uccelli, che si radunano attorno a lui e ascoltano.",
+      "dettagli": [
+        {
+          "id": "uccelli",
+          "nome": "Gli uccelli",
+          "dove": "in basso a destra",
+          "descrizione": "Gli uccelli si affollano in primo piano attorno a Francesco.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "albero",
+          "nome": "L'albero che si piega",
+          "dove": "a destra",
+          "descrizione": "Un albero si curva sopra gli uccelli, come a spingerli verso il santo; il corpo e la testa di Francesco formano un arco insieme all'albero.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "frate_spettatore",
+          "nome": "Il frate spettatore",
+          "dove": "a sinistra",
+          "descrizione": "Un compagno resta isolato a sinistra: è lo spettatore dentro la scena.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "lettura",
+          "nome": "Gli uccelli come frati?",
+          "dove": "-",
+          "descrizione": "Secondo una lettura, gli uccelli sulla controfacciata potrebbero alludere ai frati stessi.",
+          "fonti": ["keytoumbria"]
+        }
+      ],
+      "titolo_en": "Sermon to the Birds",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -15- - Sermon to the Birds.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-15.jpg"
+      },
+      "keywords_en": "birds bird sermon preaching preach tree animals"
+    },
+    {
+      "numero": 16,
+      "titolo": "Morte del cavaliere di Celano",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 4,
+        "nota": "prima scena della parete sinistra, vicino all'ingresso"
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 11,4", "3C 41"],
+      "episodio": "Francesco è ospite di un cavaliere a Celano e lo invita a confessarsi; subito dopo, a tavola, il cavaliere muore.",
+      "dettagli": [
+        {
+          "id": "pilastro",
+          "nome": "Il pilastro divisorio",
+          "dove": "centro",
+          "descrizione": "Un pilastro e una semicolonna dipinta di blu dividono la scena: a sinistra Francesco e un frate, a destra il morto e chi lo piange.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "lutto",
+          "nome": "Le donne con i capelli sciolti",
+          "dove": "a destra",
+          "descrizione": "Le donne in lutto hanno i capelli sciolti; una guarda gli occhi del morto. Un uomo indica entrambe le parti della scena.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "spazio_irrisolto",
+          "nome": "Lo spazio meno riuscito",
+          "dove": "-",
+          "descrizione": "È considerata la soluzione spaziale meno risolta del ciclo.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Death of the Knight of Celano",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -16- - Death of the Knight of Celano.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-16.jpg"
+      },
+      "keywords_en": "knight celano death dies dead dinner table meal women mourning"
+    },
+    {
+      "numero": 17,
+      "titolo": "Predica davanti a Onorio III",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 12,7", "1C 73", "2C 25"],
+      "episodio": "Francesco predica davanti al papa e ai cardinali, ispirato al punto da conquistarli.",
+      "dettagli": [
+        {
+          "id": "tre_settori",
+          "nome": "Tre settori",
+          "dove": "architettura",
+          "descrizione": "Due colonne in primo piano dividono lo spazio in tre zone: Francesco, il papa, i cardinali. Pesanti drappi chiudono tre lati. È ritenuta una delle scene spazialmente più precise del ciclo.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "ugolino",
+          "nome": "Il cardinale Ugolino",
+          "dove": "margine destro",
+          "descrizione": "Al margine destro siede il cardinale Ugolino, protettore dell'ordine e futuro papa Gregorio IX.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "frate_aggiunto",
+          "nome": "Un frate in più",
+          "dove": "-",
+          "descrizione": "Compare un frate che le fonti non menzionano.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "St Francis Preaching before Honorius III",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -17- - St Francis Preaching before Honorius III.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-17.jpg"
+      },
+      "keywords_en": "pope honorius preaching sermon cardinals ugolino"
+    },
+    {
+      "numero": 18,
+      "titolo": "Apparizione al capitolo di Arles",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 4,10", "1C 48", "3C 3"],
+      "episodio": "Mentre sant'Antonio predica ai frati riuniti ad Arles, Francesco appare a braccia aperte e li benedice.",
+      "dettagli": [
+        {
+          "id": "francesco_croce",
+          "nome": "Francesco a braccia aperte",
+          "dove": "sulla soglia",
+          "descrizione": "Francesco appare a braccia aperte come un crocifisso.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "gerarchia",
+          "nome": "La linea del davanzale",
+          "dove": "architettura",
+          "descrizione": "Le travi del soffitto convergono verso un orizzonte all'altezza del davanzale della finestra: il cordone di Francesco sta appena sopra quella linea, le braccia di Antonio appena sotto. Una gerarchia costruita con la geometria.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "antonio",
+          "nome": "Sant'Antonio",
+          "dove": "a destra",
+          "descrizione": "Antonio predica su un piano più basso; i frati siedono a terra o sulle panche.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Apparition at Arles",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -18- - Apparition at Arles.jpg",
+        "nome_verificato": true,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-18.jpg"
+      },
+      "keywords_en": "arles anthony padua apparition appears chapter friars"
+    },
+    {
+      "numero": 19,
+      "titolo": "Stimmate",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 4
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 13,3", "1C 94-95", "3Comp 69", "AP 46"],
+      "episodio": "Sul monte della Verna Francesco riceve le ferite di Cristo da un serafino crocifisso.",
+      "dettagli": [
+        {
+          "id": "serafino",
+          "nome": "Il serafino",
+          "dove": "in alto",
+          "descrizione": "Il serafino ha il volto di Cristo ed è dipinto in rosso e toni luminosi.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "linee_ferite",
+          "nome": "Le linee sottili",
+          "dove": "tra serafino e Francesco",
+          "descrizione": "Sottili linee collegano le ferite del serafino alle mani, ai piedi e al costato di Francesco; una passa dietro la sua gamba.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "frate_leone",
+          "nome": "Frate Leone che legge",
+          "dove": "in disparte",
+          "descrizione": "Frate Leone legge in disparte, ignaro.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "cappelle",
+          "nome": "Le due cappelle",
+          "dove": "sul monte",
+          "descrizione": "Due piccoli edifici simili a cappelle; in uno si vede il paliotto dell'altare. Una spaccatura nella roccia separa le figure.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Stigmatization of St Francis",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -19- - Stigmatization of St Francis.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-19.jpg"
+      },
+      "keywords_en": "stigmata seraph wounds verna mountain leo reading"
+    },
+    {
+      "numero": 20,
+      "titolo": "Morte e ascensione di San Francesco",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 3
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 14,6", "1C 110", "2C 217", "3Comp 68"],
+      "episodio": "Francesco muore circondato dai frati; uno di loro vede la sua anima salire al cielo come una stella.",
+      "dettagli": [
+        {
+          "id": "demone_nuvola",
+          "nome": "Il demone nella nuvola",
+          "dove": "nuvole tra la scena in basso e l'anima in alto, vicino all'angelo di destra",
+          "descrizione": "Nel 2011 la storica Chiara Frugoni ha notato nelle nuvole il profilo di un demone con due corna scure. Si spiegherebbe con la credenza medievale che tra le nuvole angeli e demoni si contendessero le anime. Frugoni l'ha proposta come uno dei primi esempi di figure nascoste nelle nuvole, prima di quella celebre di Mantegna.",
+          "fonti": ["frugoni_demone"]
+        },
+        {
+          "id": "anima",
+          "nome": "L'anima nel disco",
+          "dove": "in alto",
+          "descrizione": "Gli angeli reggono un disco simile a una luna con il busto di Francesco e le stimmate.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "frati",
+          "nome": "Il lutto dei frati",
+          "dove": "in basso",
+          "descrizione": "Undici frati piangono il corpo: uno bacia il piede, un altro tiene la mano.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "colori",
+          "nome": "Dal caldo al freddo",
+          "dove": "tutta la scena",
+          "descrizione": "La composizione su tre livelli ricorda una chiesa; i colori passano dai marroni caldi in basso agli azzurri freddi e al bianco degli angeli in alto.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Death and Ascension of St Francis",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -20- - Death and Ascension of St Francis.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-20.jpg"
+      },
+      "keywords_en": "death dies ascension soul devil demon face cloud clouds horns hidden angels hiding hide hidden secret"
+    },
+    {
+      "numero": 21,
+      "titolo": "Apparizione a frate Agostino e al vescovo di Assisi",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 3
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 14,6", "2C 218-220"],
+      "episodio": "Nell'ora della morte di Francesco, frate Agostino, morente, lo vede salire al cielo; il vescovo di Assisi, in pellegrinaggio sul monte di San Michele, lo vede in visione.",
+      "dettagli": [
+        {
+          "id": "due_spazi",
+          "nome": "Due spazi divergenti",
+          "dove": "tutta la scena",
+          "descrizione": "La scena è doppia: a sinistra Agostino a letto in una stanza simile a una chiesa, tra i frati; a destra il vescovo isolato in un angolo, in una parte meno sviluppata.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "piedi_fuori",
+          "nome": "I piedi verso di noi",
+          "dove": "in basso",
+          "descrizione": "I piedi di un frate sporgono oltre la cornice e due frati stanno fuori dall'architettura: la scena si apre verso lo spazio dello spettatore.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "statue",
+          "nome": "Statue e campanile",
+          "dove": "architettura",
+          "descrizione": "Statue di marmo e un campanile arricchiscono l'architettura.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Apparition to Fra Agostino and to Bishop Guido of Arezzo",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -21- - Apparition to Fra Agostino and to Bishop Guido of Arezzo.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-21.jpg"
+      },
+      "keywords_en": "augustine bishop vision dying bed"
+    },
+    {
+      "numero": 22,
+      "titolo": "Accertamento delle stimmate",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 3
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 15,4"],
+      "episodio": "Davanti al corpo di Francesco, Girolamo, uomo colto e scettico, tocca le ferite per verificare che le stimmate siano reali.",
+      "dettagli": [
+        {
+          "id": "croce_fronte",
+          "nome": "La croce vista di fronte",
+          "dove": "in alto",
+          "descrizione": "Su una trave ci sono una croce al centro e ai lati tavole con la Madonna col Bambino e San Michele. È lo stesso tipo di allestimento del Presepe di Greccio (scena 13), ma qui visto di fronte: ora siamo dalla parte dei fedeli.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "girolamo",
+          "nome": "Girolamo inginocchiato",
+          "dove": "centro",
+          "descrizione": "Girolamo è inginocchiato e cerca la ferita sul petto; un telo viene rimosso dal corpo.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "gentiluomo",
+          "nome": "Un'aggiunta più tarda?",
+          "dove": "a sinistra",
+          "descrizione": "Un gentiluomo in piedi a sinistra potrebbe essere un'aggiunta posteriore.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Verification of the Stigmata",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -22- - Verification of the Stigmata.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-22.jpg"
+      },
+      "keywords_en": "stigmata verification wounds jerome touch cross front"
+    },
+    {
+      "numero": 23,
+      "titolo": "Pianto delle Clarisse",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 15,5", "1C 116-117"],
+      "episodio": "Il corteo funebre porta il corpo di Francesco a San Damiano, dove Chiara e le sorelle lo salutano.",
+      "dettagli": [
+        {
+          "id": "facciata",
+          "nome": "La facciata gotica",
+          "dove": "sfondo",
+          "descrizione": "La scena è ambientata davanti a una ricca facciata gotica, all'esterno, mentre Celano la colloca all'interno.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "chiara",
+          "nome": "Chiara",
+          "dove": "centro",
+          "descrizione": "Chiara si china sul volto di Francesco; una sorella bacia le stimmate.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "bambino_albero",
+          "nome": "Il bambino sull'albero",
+          "dove": "a destra",
+          "descrizione": "Un bambino si arrampica su un albero per vedere meglio.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "magistrato",
+          "nome": "Il magistrato in ermellino",
+          "dove": "nella folla",
+          "descrizione": "Un magistrato con l'ermellino guida la folla; i frati portano candele e palme, segno di gloria. La scena richiama l'ingresso di Cristo a Gerusalemme.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "St Francis Mourned by St Clare",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -23- - St Francis Mourned by St Clare.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-23.jpg"
+      },
+      "keywords_en": "clare clares nuns sisters mourning tree boy climbing church facade funeral"
+    },
+    {
+      "numero": 24,
+      "titolo": "Canonizzazione",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM 15,7", "1C 123-126", "3Comp 71", "AP 46-47"],
+      "episodio": "Papa Gregorio IX proclama santo Francesco ad Assisi (1228).",
+      "dettagli": [
+        {
+          "id": "baldacchino",
+          "nome": "Il baldacchino vuoto",
+          "dove": "centro",
+          "descrizione": "Un grande baldacchino vuoto e sopraelevato domina e divide la folla.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "folla",
+          "nome": "Horror vacui",
+          "dove": "tutta la scena",
+          "descrizione": "Donne e bambini stanno davanti, i notabili dietro; la folla straborda oltre la cornice, con un affollamento insolito per il ciclo.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Canonization of St Francis",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -24- - Canonization of St Francis.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-24.jpg"
+      },
+      "keywords_en": "canonization saint pope crowd gregory"
+    },
+    {
+      "numero": 25,
+      "titolo": "Sogno di Gregorio IX",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 2
+      },
+      "attribuzione": {
+        "proposta": "tradizionalmente Giotto e bottega (attribuzione dibattuta)",
+        "certezza": "dibattuta"
+      },
+      "fonti_testuali": ["LM Mir. 1,2"],
+      "episodio": "Il papa dubita della ferita al costato; Francesco gli appare in sogno e gli chiede un'ampolla, che si riempie del sangue della ferita.",
+      "dettagli": [
+        {
+          "id": "mani",
+          "nome": "Le mani quasi a contatto",
+          "dove": "diagonale centrale",
+          "descrizione": "Il papa dorme su un letto rialzato; le mani del papa e di Francesco quasi si toccano lungo una diagonale.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "baldacchino_sospeso",
+          "nome": "Il baldacchino sospeso",
+          "dove": "sopra il letto",
+          "descrizione": "Un baldacchino sospeso è visto da entrambi i lati: una soluzione nuova.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "soffitto",
+          "nome": "Il soffitto a cassettoni",
+          "dove": "in alto",
+          "descrizione": "Pavimento, soffitto, letto e pareti hanno decorazioni coordinate.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "Dream of Pope Gregory IX",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -25- - Dream of Pope Gregory IX.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-25.jpg"
+      },
+      "keywords_en": "pope gregory dream wound blood vial doubt"
+    },
+    {
+      "numero": 26,
+      "titolo": "Guarigione dell'uomo di Ilerda",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 1
+      },
+      "attribuzione": {
+        "proposta": "Maestro della Santa Cecilia (Frey 1903)",
+        "certezza": "media"
+      },
+      "fonti_testuali": ["LM Mir. 1,5", "3C 11-13"],
+      "episodio": "Giovanni, di Ilerda (Lleida), ferito a morte, guarisce grazie all'intervento di Francesco e al contatto con le sue stimmate.",
+      "dettagli": [
+        {
+          "id": "angeli",
+          "nome": "I due angeli",
+          "dove": "centro",
+          "descrizione": "Due angeli sono in grande evidenza, anche se le fonti non li menzionano.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "colonnine",
+          "nome": "Le colonnine",
+          "dove": "architettura",
+          "descrizione": "Due colonne sottili dividono la stanza in tre parti, con la centrale rialzata; tende e parapetti riempiono i lati.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "altra_mano",
+          "nome": "Un'altra mano",
+          "dove": "-",
+          "descrizione": "Lo stile più delicato ed elegante fa pensare a un pittore diverso.",
+          "fonti": ["milizia", "sigec"]
+        }
+      ],
+      "titolo_en": "The curing of a man from Ilerda",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -26- - The curing of a man from Ilerda.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-26.jpg"
+      },
+      "keywords_en": "healing healed man ilerda angels wounded"
+    },
+    {
+      "numero": 27,
+      "titolo": "Confessione della donna resuscitata",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 1
+      },
+      "attribuzione": {
+        "proposta": "Maestro della Santa Cecilia (Frey 1903)",
+        "certezza": "media"
+      },
+      "fonti_testuali": ["LM Mir. 2,1", "3C 40"],
+      "episodio": "Una donna del Beneventano, morta con un peccato non confessato, torna in vita per confessarsi e poi muore in pace.",
+      "dettagli": [
+        {
+          "id": "diavolo_angelo",
+          "nome": "Diavolo e angelo",
+          "dove": "in alto",
+          "descrizione": "Il diavolo fugge a sinistra, cacciato dall'angelo che arriva da destra: è l'immagine popolare della lotta per l'anima.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "confessore",
+          "nome": "Il frate confessore",
+          "dove": "accanto al letto",
+          "descrizione": "Il confessore è un frate, dettaglio che le fonti non riportano.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "pilastro",
+          "nome": "Il pilastro asimmetrico",
+          "dove": "centro",
+          "descrizione": "Un pilastro divide la scena in due parti disuguali.",
+          "fonti": ["milizia"]
+        }
+      ],
+      "titolo_en": "The confession of a woman from Benevento",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -27- - The confession of a woman from Benevento.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-27.jpg"
+      },
+      "keywords_en": "confession woman resurrected dead devil angel benevento"
+    },
+    {
+      "numero": 28,
+      "titolo": "Liberazione dell'eretico pentito",
+      "posizione": {
+        "parete": "sinistra (sud)",
+        "campata": 1,
+        "nota": "ultima scena, vicino al transetto"
+      },
+      "attribuzione": {
+        "proposta": "Maestro della Santa Cecilia (Frey 1903)",
+        "certezza": "media"
+      },
+      "fonti_testuali": ["LM Mir. 5,4", "3C 93"],
+      "episodio": "Pietro di Alife, imprigionato con l'accusa di eresia, viene liberato da Francesco nel giorno della sua festa e affidato al vescovo di Tivoli.",
+      "dettagli": [
+        {
+          "id": "torri",
+          "nome": "Le torri",
+          "dove": "ai lati",
+          "descrizione": "Due edifici fantasiosi: uno ricorda l'architettura pisana, l'altro è la prigione con una colonna a spirale. Le torri portano lo sguardo verso Francesco in cielo.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "catene",
+          "nome": "Le catene spezzate",
+          "dove": "centro",
+          "descrizione": "Il prigioniero (o le guardie) mostrano le catene spezzate al vescovo di Tivoli inginocchiato, con il suo seguito.",
+          "fonti": ["milizia"]
+        },
+        {
+          "id": "eleganza",
+          "nome": "Figure più eleganti",
+          "dove": "-",
+          "descrizione": "Le figure, più slanciate ed eleganti, confermano una mano diversa da quella delle scene centrali.",
+          "fonti": ["milizia", "sigec"]
+        }
+      ],
+      "titolo_en": "The relief of the heretic Pietro",
+      "foto": {
+        "commons_file": "Giotto - Legend of St Francis - -28- - The relief of the heretic Pietro.jpg",
+        "nome_verificato": false,
+        "nota": "Se il nome del file non esiste, il server cerca la foto su Wikimedia Commons. Per usare una foto tua: public/foto/scena-28.jpg"
+      },
+      "keywords_en": "heretic prison prisoner chains released freed bishop tivoli peter tower"
+    }
+  ],
+  "curiosita": [
+    {
+      "id": "colonne_minerva",
+      "scena": 1,
+      "testo": "Il Tempio di Minerva nella scena 1 ha cinque colonne, ma quello vero, ancora oggi in piazza ad Assisi, ne ha sei.",
+      "fonti": ["frugoni_einaudi", "milizia"]
+    },
+    {
+      "id": "torre_datazione",
+      "scena": 1,
+      "testo": "Una torre non finita fa da 'orologio': nella scena 1 la torre del Palazzo del Capitano è incompiuta, e fu terminata nel 1305. Quindi la scena è più antica.",
+      "fonti": ["frugoni_einaudi"]
+    },
+    {
+      "id": "demone",
+      "scena": 20,
+      "testo": "Nella scena 20 si nasconde il profilo di un demone con le corna, dentro una nuvola. Nessuno lo aveva notato fino al 2011, quando lo segnalò Chiara Frugoni.",
+      "fonti": ["frugoni_demone"]
+    },
+    {
+      "id": "nuvole_mantegna",
+      "scena": 20,
+      "testo": "Si pensava che il primo a nascondere figure nelle nuvole fosse Mantegna, nel San Sebastiano del 1460, con un cavaliere tra le nuvole. Il demone di Assisi, secondo Frugoni, è molto più antico.",
+      "fonti": ["frugoni_mantegna"]
+    },
+    {
+      "id": "croce_retro",
+      "scena": 13,
+      "testo": "Nel Presepe di Greccio vediamo la grande croce dal retro, con il suo telaio di legno: il pittore ci mette dove stavano i frati, non i fedeli. Nella scena 22 lo stesso tipo di croce è visto di fronte.",
+      "fonti": ["thehistoryofart_greccio", "milizia"]
+    },
+    {
+      "id": "presepe_1223",
+      "scena": 13,
+      "testo": "Il presepe di Greccio è del Natale 1223: nel 2023 se ne sono festeggiati gli 800 anni.",
+      "fonti": ["finestre_greccio"]
+    },
+    {
+      "id": "primo_saio",
+      "scena": 6,
+      "testo": "Francesco compare per la prima volta con saio, tonsura e barba solo nella scena 6: prima è ancora un giovane elegante.",
+      "fonti": ["milizia"]
+    },
+    {
+      "id": "abito_blu",
+      "scena": 1,
+      "testo": "Nella scena 1 Francesco veste di blu intenso, un colore costoso: è ancora il ricco figlio del mercante.",
+      "fonti": ["frugoni_einaudi"]
+    },
+    {
+      "id": "angeli_inventati",
+      "scena": 9,
+      "testo": "Il pittore aggiunge a volte figure che le fonti non citano: l'angelo della Visione dei troni (scena 9) e i due angeli della Guarigione dell'uomo di Ilerda (scena 26).",
+      "fonti": ["milizia"]
+    },
+    {
+      "id": "bambino_albero",
+      "scena": 23,
+      "testo": "Nel Pianto delle Clarisse (scena 23) c'è un bambino che si arrampica su un albero per vedere meglio il corteo.",
+      "fonti": ["milizia"]
+    },
+    {
+      "id": "frate_leone",
+      "scena": 19,
+      "testo": "Nelle Stimmate (scena 19) frate Leone legge in disparte, senza accorgersi del miracolo che accade a pochi metri.",
+      "fonti": ["milizia"]
+    },
+    {
+      "id": "colle_inferno",
+      "scena": null,
+      "testo": "La basilica sorge su quello che era chiamato 'Colle dell'inferno', il luogo delle esecuzioni capitali.",
+      "fonti": ["avvenire_tomba"]
+    },
+    {
+      "id": "tomba_1818",
+      "scena": null,
+      "testo": "Per quasi sei secoli nessuno seppe dove fosse esattamente il corpo di Francesco: frate Elia lo aveva nascosto nel 1230, e fu ritrovato solo nel 1818.",
+      "fonti": ["blitz_tomba", "lonelyplanet_tomba"]
+    },
+    {
+      "id": "biografie_distrutte",
+      "scena": null,
+      "testo": "Nel 1266 l'ordine francescano decise di distruggere tutte le biografie di Francesco precedenti a quella di Bonaventura.",
+      "fonti": ["citterio_unimi"]
+    },
+    {
+      "id": "abside_ovest",
+      "scena": null,
+      "testo": "L'abside della basilica guarda a ovest, al contrario della maggior parte delle chiese medievali.",
+      "fonti": ["unifi_cronologia"]
+    },
+    {
+      "id": "terremoto_diretta",
+      "scena": null,
+      "testo": "Il crollo della volta nel 1997 fu ripreso in diretta da una televisione locale.",
+      "fonti": ["ilpost_1997"]
+    },
+    {
+      "id": "registri_bruciati",
+      "scena": null,
+      "testo": "Il mistero 'Giotto sì o no' è anche colpa di un incidente d'archivio: i registri contabili del convento dell'epoca andarono distrutti intorno al 1800.",
+      "fonti": ["commons"]
+    }
+  ]
+}

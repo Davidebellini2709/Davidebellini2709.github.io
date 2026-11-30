@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assisi by Lantern</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+
+    <!-- Choose WHERE the model runs: keep one line, comment out the other two -->
+    <script src="openrouter.js"></script>
+    <!-- <script src="ollama.js"></script> -->
+    <!-- <script type="module" src="webllm.js"></script> -->
+  </head>
+  <body>
+    <!-- Only for openrouter.js. Paste your key here when the page is open.
+       Never type the key into the code: this site is public on GitHub. -->
+    <input
+      type="password"
+      id="key"
+      placeholder="OpenRouter API key (sk-or-...)"
+    />
+
+    <script src="sketch.js"></script>
+  </body>
+</html>
