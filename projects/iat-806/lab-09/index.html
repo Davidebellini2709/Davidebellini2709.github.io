@@ -3,24 +3,79 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Assisi by Lantern</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Lab 09 — Assisi by Lantern — Davide Bellini</title>
+
+    <!-- Three folders deep, so three levels up to the stylesheet -->
+    <link rel="stylesheet" href="../../../style.css" />
+
+    <!-- p5.js. This page uses 1.11.3 (the version I tested it with). -->
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
 
     <!-- Choose WHERE the model runs: keep one line, comment out the other two -->
     <script src="openrouter.js"></script>
     <!-- <script src="ollama.js"></script> -->
     <!-- <script type="module" src="webllm.js"></script> -->
+
+    <!-- Your code. Keep this line last. -->
+    <script src="sketch.js"></script>
   </head>
   <body>
-    <!-- Only for openrouter.js. Paste your key here when the page is open.
-       Never type the key into the code: this site is public on GitHub. -->
-    <input
-      type="password"
-      id="key"
-      placeholder="OpenRouter API key (sk-or-...)"
-    />
+    <header>
+      <a class="site-name" href="../../../index.html">Davide Bellini</a>
+      <nav>
+        <a href="../../../index.html">Home</a>
+        <a href="../../index.html">Projects</a>
+      </nav>
+    </header>
 
-    <script src="sketch.js"></script>
+    <main>
+      <a class="back" href="../index.html">&larr; IAT 806</a>
+
+      <h1>Lab 09 — Assisi by Lantern</h1>
+      <p class="tagline">
+        A night tour of the frescoes of Saint Francis in Assisi. A language
+        model is the friar holding the lantern.
+      </p>
+
+      <!-- Only for openrouter.js. Paste your key here when the page is open.
+           Never type the key into the code: this site is public on GitHub. -->
+      <p>
+        <input
+          type="password"
+          id="key"
+          placeholder="OpenRouter API key (sk-or-...)"
+        />
+      </p>
+
+      <!-- The canvas p5 creates gets placed right here. -->
+      <div id="sketch-holder"></div>
+
+      <!-- The buttons p5 creates (createButton, createSelect…) go here. -->
+      <div id="controls"></div>
+
+      <h2>How to use it</h2>
+      <p>
+        Paste your OpenRouter key above. Move your mouse over the fresco: you
+        are holding the lantern. Press <b>Show me a detail</b> and Brother Leo
+        moves the lantern to the spot he is talking about.
+        <b>Tell me the story</b> lights up the whole fresco. You can also ask a
+        question, like "where is the devil hiding?", and he walks you to the
+        right fresco. Use the arrows to walk between the 28 frescoes.
+      </p>
+
+      <h2>Notes</h2>
+      <p>
+        The model gets notes about one fresco at a time (in Italian, from
+        art-history sources, in <code>assisi.json</code>) and answers in English
+        in a fixed format: <code>DETAIL</code>, <code>WHERE</code>,
+        <code>SAY</code>. My code checks the answer before using it, then moves
+        the lantern. Photos come from Wikimedia Commons. More in
+        <a href="NOTES.md">NOTES.md</a>.
+      </p>
+    </main>
+
+    <footer>
+      <p><a href="../index.html">&larr; Back to IAT 806</a></p>
+    </footer>
   </body>
 </html>

@@ -11,44 +11,74 @@
 // The model reads them and speaks English.
 
 // ---------------- state ----------------
-let DB;                    // the archive: 28 frescoes, 92 details, sources
-let current = 1;           // which fresco we are looking at (1..28)
-let photo = null;          // p5.Image of the fresco
+let DB; // the archive: 28 frescoes, 92 details, sources
+let current = 1; // which fresco we are looking at (1..28)
+let photo = null; // p5.Image of the fresco
 let photoCredit = "";
-let darkness;              // a createGraphics layer: black, with a hole where the lantern is
+let darkness; // a createGraphics layer: black, with a hole where the lantern is
 let lantern = { x: 0.5, y: 0.5, r: 0.22, tx: 0.5, ty: 0.5, tr: 0.22 }; // 0..1 inside the photo
-let holdUntil = 0;         // while the friar points, the mouse doesn't move the lantern
-let seen = {};             // details already shown: { 20: [0, 2], ... }
+let holdUntil = 0; // while the friar points, the mouse doesn't move the lantern
+let seen = {}; // details already shown: { 20: [0, 2], ... }
 let busy = false;
+let loadError = "";
 
 // what the friar is saying, drawn on the canvas
-let panel = { label: "", words: "", sources: "", thinking: false, error: false };
+let panel = {
+  label: "",
+  words: "",
+  sources: "",
+  thinking: false,
+  error: false,
+};
 
 // p5 DOM controls
-let prevButton, nextButton, picker, storyButton, detailButton, questionInput, askButton, creditLink;
+let prevButton,
+  nextButton,
+  picker,
+  storyButton,
+  detailButton,
+  questionInput,
+  askButton,
+  creditLink;
 
 // the 9 places the lantern can point to
 const REGIONS = {
-  "top-left": [0.2, 0.2], top: [0.5, 0.2], "top-right": [0.8, 0.2],
-  left: [0.2, 0.5], center: [0.5, 0.5], right: [0.8, 0.5],
-  "bottom-left": [0.2, 0.8], bottom: [0.5, 0.8], "bottom-right": [0.8, 0.8],
+  "top-left": [0.2, 0.2],
+  top: [0.5, 0.2],
+  "top-right": [0.8, 0.2],
+  left: [0.2, 0.5],
+  center: [0.5, 0.5],
+  right: [0.8, 0.5],
+  "bottom-left": [0.2, 0.8],
+  bottom: [0.5, 0.8],
+  "bottom-right": [0.8, 0.8],
 };
 
 // ---------------- p5 ----------------
-function preload() {
-  DB = loadJSON("assisi.json");
-}
-
 function setup() {
-  createCanvas(canvasWidth(), canvasHeight());
+  createCanvas(canvasWidth(), canvasHeight()).parent("sketch-holder");
   darkness = createGraphics(width, height);
   textFont("Georgia");
 
-  // controls, under the canvas
+  // the archive: loaded with fetch, draw() waits until it arrives
+  fetch("assisi.json")
+    .then((r) => r.json())
+    .then((data) => {
+      DB = data;
+      for (const s of DB.scene)
+        picker.option(`${s.numero} · ${s.titolo_en}`, s.numero);
+      goTo(1);
+    })
+    .catch(
+      () =>
+        (loadError =
+          "Could not load assisi.json. Open the page with Live Server."),
+    );
+
+  // controls, under the canvas, inside <div id="controls">
   prevButton = createButton("◀");
   prevButton.mousePressed(() => walk(-1));
   picker = createSelect();
-  for (const s of DB.scene) picker.option(`${s.numero} · ${s.titolo_en}`, s.numero);
   picker.changed(() => goTo(Number(picker.value())));
   picker.style("max-width", "100%");
   nextButton = createButton("▶");
@@ -60,25 +90,46 @@ function setup() {
   detailButton.mousePressed(() => showDetail(""));
 
   questionInput = createInput("");
-  questionInput.attribute("placeholder", "Ask anything… e.g. where is the devil hiding?");
+  questionInput.attribute(
+    "placeholder",
+    "Ask anything… e.g. where is the devil hiding?",
+  );
   questionInput.size(300);
   askButton = createButton("Ask");
   askButton.mousePressed(askQuestion);
-  questionInput.elt.addEventListener("keydown", (e) => { if (e.key === "Enter") askQuestion(); });
+  questionInput.elt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") askQuestion();
+  });
 
   creditLink = createA("#", "", "_blank");
 
-  try { seen = JSON.parse(localStorage.getItem("assisi-seen")) || {}; } catch (e) { seen = {}; }
-  goTo(1);
+  for (const el of [
+    prevButton,
+    picker,
+    nextButton,
+    storyButton,
+    detailButton,
+    questionInput,
+    askButton,
+    creditLink,
+  ])
+    el.parent("controls");
+
+  try {
+    seen = JSON.parse(localStorage.getItem("assisi-seen")) || {};
+  } catch (e) {
+    seen = {};
+  }
 }
 
-// the page's width without its margins, so nothing scrolls sideways
+// as wide as the page column (the <div id="sketch-holder">)
 function canvasWidth() {
-  return document.body.clientWidth || windowWidth;
+  const holder = document.getElementById("sketch-holder");
+  return (holder && holder.clientWidth) || windowWidth;
 }
 
 function canvasHeight() {
-  return max(560, windowHeight - 110);
+  return constrain(windowHeight - 140, 560, 820);
 }
 
 function windowResized() {
@@ -90,22 +141,37 @@ function windowResized() {
 function layout() {
   if (width >= 800) {
     const pw = min(440, width * 0.38);
-    return { wall: { x: 0, y: 0, w: width - pw, h: height }, panel: { x: width - pw, y: 0, w: pw, h: height } };
+    return {
+      wall: { x: 0, y: 0, w: width - pw, h: height },
+      panel: { x: width - pw, y: 0, w: pw, h: height },
+    };
   }
   const wh = height * 0.55; // narrow screens: fresco on top, panel below
-  return { wall: { x: 0, y: 0, w: width, h: wh }, panel: { x: 0, y: wh, w: width, h: height - wh } };
+  return {
+    wall: { x: 0, y: 0, w: width, h: wh },
+    panel: { x: 0, y: wh, w: width, h: height - wh },
+  };
 }
 
 // where the photo sits inside the wall area (keeping its proportions)
 function photoBox(wall) {
-  const pw = photo ? photo.width : 230, ph = photo ? photo.height : 270;
+  const pw = photo ? photo.width : 230,
+    ph = photo ? photo.height : 270;
   const s = min((wall.w - 32) / pw, (wall.h - 32) / ph);
-  const w = pw * s, h = ph * s;
+  const w = pw * s,
+    h = ph * s;
   return { x: wall.x + (wall.w - w) / 2, y: wall.y + (wall.h - h) / 2, w, h };
 }
 
 function draw() {
   background(8, 10, 20);
+  if (!DB) {
+    fill(156, 161, 182);
+    textAlign(CENTER, CENTER);
+    textSize(16);
+    text(loadError || "Lighting the lantern…", width / 2, height / 2);
+    return;
+  }
   const L = layout();
   const b = photoBox(L.wall);
 
@@ -150,7 +216,11 @@ function draw() {
     fill(160);
     textAlign(CENTER, CENTER);
     textSize(15);
-    text("The photo could not be loaded.\nThe friar can still tell you about it.", b.x + b.w / 2, b.y + b.h / 2);
+    text(
+      "The photo could not be loaded.\nThe friar can still tell you about it.",
+      b.x + b.w / 2,
+      b.y + b.h / 2,
+    );
   }
 
   drawPanel(L.panel);
@@ -160,7 +230,8 @@ function drawPanel(p) {
   noStroke();
   fill(18, 23, 42);
   rect(p.x, p.y, p.w, p.h);
-  const x = p.x + 24, w = p.w - 48;
+  const x = p.x + 24,
+    w = p.w - 48;
   let y = p.y + 28;
   const s = DB.scene[current - 1];
 
@@ -174,7 +245,12 @@ function drawPanel(p) {
 
   fill(156, 161, 182);
   textSize(14);
-  text("Night in the Upper Basilica of Saint Francis, Assisi. Brother Leo holds the lantern. Move your mouse over the fresco, or ask him to show you.", x, y, w);
+  text(
+    "Night in the Upper Basilica of Saint Francis, Assisi. Brother Leo holds the lantern. Move your mouse over the fresco, or ask him to show you.",
+    x,
+    y,
+    w,
+  );
   y += 66;
 
   fill(236, 230, 216);
@@ -199,16 +275,25 @@ function drawPanel(p) {
     else if (panel.error) fill(240, 138, 122);
     else fill(236, 230, 216);
     textSize(panel.thinking || panel.error ? 15 : 18);
-    text(panel.thinking ? "Brother Leo raises the lantern…" : panel.words, x, y, w, p.y + p.h - y - 80);
+    text(
+      panel.thinking ? "Brother Leo raises the lantern…" : panel.words,
+      x,
+      y,
+      w,
+      p.y + p.h - y - 80,
+    );
   }
 
   // sources and progress, at the bottom of the panel
   const bottom = p.y + p.h - 24;
   fill(156, 161, 182);
   textSize(12);
-  if (panel.sources) text("Sources (Italian): " + panel.sources, x, bottom - 52, w);
+  if (panel.sources)
+    text("Sources (Italian): " + panel.sources, x, bottom - 52, w);
   const done = seen[current] || [];
-  const dots = s.dettagli.map((_, i) => (done.includes(i) ? "●" : "○")).join(" ");
+  const dots = s.dettagli
+    .map((_, i) => (done.includes(i) ? "●" : "○"))
+    .join(" ");
   const total = DB.scene.reduce((n, sc) => n + sc.dettagli.length, 0);
   const found = Object.values(seen).reduce((n, a) => n + a.length, 0);
   textSize(14);
@@ -222,16 +307,13 @@ function drawPanel(p) {
 
 // ---------------- the lantern and the mouse ----------------
 function mouseMoved() {
-  if (millis() < holdUntil) return;
+  if (!DB || millis() < holdUntil) return;
   const b = photoBox(layout().wall);
-  if (mouseX < b.x || mouseX > b.x + b.w || mouseY < b.y || mouseY > b.y + b.h) return;
+  if (mouseX < b.x || mouseX > b.x + b.w || mouseY < b.y || mouseY > b.y + b.h)
+    return;
   lantern.tx = (mouseX - b.x) / b.w;
   lantern.ty = (mouseY - b.y) / b.h;
   lantern.tr = 0.2;
-}
-
-function touchMoved() {
-  mouseMoved();
 }
 
 function aimLantern(region, radius, holdMs) {
@@ -244,13 +326,13 @@ function aimLantern(region, radius, holdMs) {
 
 function keyPressed() {
   if (document.activeElement === questionInput.elt) return;
-  if (keyCode === RIGHT_ARROW) walk(1);
-  if (keyCode === LEFT_ARROW) walk(-1);
+  if (key === "ArrowRight") walk(1);
+  if (key === "ArrowLeft") walk(-1);
 }
 
 // ---------------- walking between frescoes ----------------
 function walk(step) {
-  if (busy) return;
+  if (busy || !DB) return;
   goTo(((current - 1 + step + 28) % 28) + 1);
 }
 
@@ -266,7 +348,8 @@ function goTo(n) {
 
 function whereInChurch(s) {
   const wall = s.posizione.parete;
-  if (wall.startsWith("controfacciata")) return "Entrance wall, beside the door · c. 1290–1300";
+  if (wall.startsWith("controfacciata"))
+    return "Entrance wall, beside the door · c. 1290–1300";
   const side = wall.startsWith("destra") ? "Right wall" : "Left wall";
   return `${side}, bay ${s.posizione.campata} of 4 from the altar · c. 1290–1300`;
 }
@@ -278,9 +361,25 @@ function whereInChurch(s) {
 const COMMONS = "https://commons.wikimedia.org/w/api.php";
 const pad = (n) => String(n).padStart(2, "0");
 
-// p5's loadImage / loadJSON, turned into promises so we can "await" them
-const getImage = (url) => new Promise((ok, fail) => loadImage(url, ok, fail));
-const getJSON = (url) => new Promise((ok, fail) => loadJSON(url, ok, fail));
+// loadImage as a promise, so we can "await" it (works in p5 1.x and 2.x)
+function getImage(url) {
+  return new Promise((ok, fail) => {
+    let done = false;
+    const once = (f) => (v) => {
+      if (!done) {
+        done = true;
+        f(v);
+      }
+    };
+    const r = loadImage(url, once(ok), once(fail));
+    if (r && typeof r.then === "function") r.then(once(ok), once(fail));
+  });
+}
+const getJSON = (url) =>
+  fetch(url).then((r) => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  });
 
 async function loadPhoto(s) {
   const n = s.numero;
@@ -288,29 +387,60 @@ async function loadPhoto(s) {
   setCredit("Lighting the lantern…", "");
   const found = await findPhoto(s);
   if (current !== n) return; // the visitor already walked on
-  if (!found) { setCredit("", ""); return; }
+  if (!found) {
+    setCredit("", "");
+    return;
+  }
   photo = found.img;
   setCredit(found.credit, found.page);
 }
 
 async function findPhoto(s) {
   try {
-    return { img: await getImage(`photos/scene-${pad(s.numero)}.jpg`), credit: "Photo: local file", page: "" };
-  } catch (e) { /* no local photo: try Wikimedia Commons */ }
+    return {
+      img: await getImage(`photos/scene-${pad(s.numero)}.jpg`),
+      credit: "Photo: local file",
+      page: "",
+    };
+  } catch (e) {
+    /* no local photo: try Wikimedia Commons */
+  }
 
   try {
-    let data = await getJSON(commonsUrl({ titles: "File:" + s.foto.commons_file }));
+    let data = await getJSON(
+      commonsUrl({ titles: "File:" + s.foto.commons_file }),
+    );
     let page = data.query && data.query.pages && data.query.pages[0];
     if (!page || page.missing || !page.imageinfo) {
-      data = await getJSON(commonsUrl({ generator: "search", gsrnamespace: "6", gsrlimit: "10", gsrsearch: `"Legend of St Francis" ${s.titolo_en}` }));
-      const pages = ((data.query && data.query.pages) || []).sort((a, b) => (a.index || 0) - (b.index || 0));
-      page = pages.find((p) => p.title.includes(`-${pad(s.numero)}-`)) || pages.find((p) => /\.jpe?g$/i.test(p.title));
+      data = await getJSON(
+        commonsUrl({
+          generator: "search",
+          gsrnamespace: "6",
+          gsrlimit: "10",
+          gsrsearch: `"Legend of St Francis" ${s.titolo_en}`,
+        }),
+      );
+      const pages = ((data.query && data.query.pages) || []).sort(
+        (a, b) => (a.index || 0) - (b.index || 0),
+      );
+      page =
+        pages.find((p) => p.title.includes(`-${pad(s.numero)}-`)) ||
+        pages.find((p) => /\.jpe?g$/i.test(p.title));
     }
     const info = page && page.imageinfo && page.imageinfo[0];
     if (!info) return null;
     const meta = info.extmetadata || {};
-    const credit = [plain(meta.Artist && meta.Artist.value) || "Wikimedia Commons", plain(meta.LicenseShortName && meta.LicenseShortName.value)].filter(Boolean).join(" · ");
-    return { img: await getImage(info.thumburl || info.url), credit: "Photo: " + credit, page: info.descriptionurl || "" };
+    const credit = [
+      plain(meta.Artist && meta.Artist.value) || "Wikimedia Commons",
+      plain(meta.LicenseShortName && meta.LicenseShortName.value),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return {
+      img: await getImage(info.thumburl || info.url),
+      credit: "Photo: " + credit,
+      page: info.descriptionurl || "",
+    };
   } catch (e) {
     console.warn("No photo for scene", s.numero, e);
     return null;
@@ -318,13 +448,26 @@ async function findPhoto(s) {
 }
 
 function commonsUrl(params) {
-  const all = { action: "query", format: "json", formatversion: "2", origin: "*", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "1400", iiextmetadatafilter: "Artist|LicenseShortName", ...params };
+  const all = {
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    origin: "*",
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "1400",
+    iiextmetadatafilter: "Artist|LicenseShortName",
+    ...params,
+  };
   return COMMONS + "?" + new URLSearchParams(all).toString();
 }
 
 // Commons gives the author as HTML: keep only the text
 function plain(html) {
-  return new DOMParser().parseFromString(String(html || ""), "text/html").body.textContent.replace(/\s+/g, " ").trim();
+  return new DOMParser()
+    .parseFromString(String(html || ""), "text/html")
+    .body.textContent.replace(/\s+/g, " ")
+    .trim();
 }
 
 function setCredit(label, url) {
@@ -379,7 +522,10 @@ Answer in English, in 2 or 3 short sentences, as if speaking aloud. If the note 
 // ---------------- the friar: checking the answer before using it ----------------
 // Models don't always listen (small ones listen less).
 function cleanText(t) {
-  return String(t || "").replace(/\*\*|__|#+ /g, "").replace(/\r/g, "").trim();
+  return String(t || "")
+    .replace(/\*\*|__|#+ /g, "")
+    .replace(/\r/g, "")
+    .trim();
 }
 
 function readDetailAnswer(answer, s) {
@@ -394,20 +540,29 @@ function readDetailAnswer(answer, s) {
 
   // WHERE: trust the archive when it is clear, then the model (only the 9 allowed words), then the center
   const w = t.match(/WHERE\s*[:：]?\s*([a-z-]+)/i);
-  const modelWhere = w && REGIONS[w[1].toLowerCase()] ? w[1].toLowerCase() : null;
-  const where = regionFromArchive(s.dettagli[index].dove) || modelWhere || "center";
+  const modelWhere =
+    w && REGIONS[w[1].toLowerCase()] ? w[1].toLowerCase() : null;
+  const where =
+    regionFromArchive(s.dettagli[index].dove) || modelWhere || "center";
 
   // SAY: the words. If the label is missing, keep the text without the other lines
   const sayMatch = t.match(/SAY\s*[:：]\s*([\s\S]+)/i);
-  let spoken = sayMatch ? sayMatch[1] : t.replace(/^(DETAIL|WHERE)\s*[:：]?.*$/gim, "");
-  spoken = spoken.trim() || "The friar raises the lantern and points, without a word.";
+  let spoken = sayMatch
+    ? sayMatch[1]
+    : t.replace(/^(DETAIL|WHERE)\s*[:：]?.*$/gim, "");
+  spoken =
+    spoken.trim() || "The friar raises the lantern and points, without a word.";
   return { index, where, words: spoken, formatOk };
 }
 
 // the Italian "dove" ("in alto a destra", "sfondo"…) → one of the 9 regions
 function regionFromArchive(dove) {
   const d = normalise(dove);
-  const row = /\balto\b|sfondo|cielo|sopra/.test(d) ? "top" : /basso|primo piano|terra/.test(d) ? "bottom" : "";
+  const row = /\balto\b|sfondo|cielo|sopra/.test(d)
+    ? "top"
+    : /basso|primo piano|terra/.test(d)
+      ? "bottom"
+      : "";
   const col = /destra/.test(d) ? "right" : /sinistra/.test(d) ? "left" : "";
   if (!row && !col) return /centro|centrale/.test(d) ? "center" : null;
   return [row, col].filter(Boolean).join("-");
@@ -420,19 +575,37 @@ function firstUnseen(s) {
 }
 
 // ---------------- finding the right fresco for a question (code, not the model) ----------------
-const normalise = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ");
-const STOP = new Set("the a an of in on at to is are was were be it its this that these those what where who why how when which do does did can could you your me my i and or with for from about there here show tell scene fresco painting picture saint st francis".split(" "));
-const words = (s) => normalise(s).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+const normalise = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ");
+const STOP = new Set(
+  "the a an of in on at to is are was were be it its this that these those what where who why how when which do does did can could you your me my i and or with for from about there here show tell scene fresco painting picture saint st francis".split(
+    " ",
+  ),
+);
+const words = (s) =>
+  normalise(s)
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP.has(w));
 const stem = (w) => w.replace(/(ies|es|s|ing|ed)$/, "");
 
 function scoreText(question, keywords) {
   const kw = words(keywords).map(stem);
-  return words(question).map(stem).filter((w) => kw.some((k) => k === w || (w.length > 4 && k.startsWith(w)))).length;
+  return words(question)
+    .map(stem)
+    .filter((w) => kw.some((k) => k === w || (w.length > 4 && k.startsWith(w))))
+    .length;
 }
 
 function bestScene(question) {
   return DB.scene
-    .map((s) => ({ s, score: scoreText(question, `${s.titolo_en} ${s.keywords_en}`) }))
+    .map((s) => ({
+      s,
+      score: scoreText(question, `${s.titolo_en} ${s.keywords_en}`),
+    }))
     .sort((a, b) => b.score - a.score)[0];
 }
 
@@ -444,7 +617,7 @@ function bestContext(question) {
 
 // ---------------- buttons ----------------
 async function tellStory() {
-  if (!ready()) return;
+  if (!DB || !ready()) return;
   const s = DB.scene[current - 1];
   aimLantern("center", 1.3, 15000); // the whole fresco lights up
   await speak(promptStory(s), (answer) => {
@@ -455,11 +628,19 @@ async function tellStory() {
 }
 
 async function showDetail(question) {
-  if (!ready()) return;
+  if (!DB || !ready()) return;
   const s = DB.scene[current - 1];
   await speak(promptDetail(s, question), (answer) => {
     const a = readDetailAnswer(answer, s);
-    console.log("Model said:", answer, "→ detail", a.index + 1, "at", a.where, a.formatOk ? "(format ok)" : "(format wrong, used fallback)");
+    console.log(
+      "Model said:",
+      answer,
+      "→ detail",
+      a.index + 1,
+      "at",
+      a.where,
+      a.formatOk ? "(format ok)" : "(format wrong, used fallback)",
+    );
     aimLantern(a.where, 0.26, 9000);
     rememberDetail(s.numero, a.index);
     panel.label = `Detail ${a.index + 1} of ${s.dettagli.length}`;
@@ -469,11 +650,15 @@ async function showDetail(question) {
 }
 
 async function askQuestion() {
+  if (!DB) return;
   const question = questionInput.value().trim();
   if (!question || !ready()) return;
   questionInput.value("");
   const here = DB.scene[current - 1];
-  const hereScore = scoreText(question, `${here.titolo_en} ${here.keywords_en}`);
+  const hereScore = scoreText(
+    question,
+    `${here.titolo_en} ${here.keywords_en}`,
+  );
   const best = bestScene(question);
   const ctx = bestContext(question);
 
@@ -501,7 +686,13 @@ async function speak(prompt, onAnswer) {
     panel.thinking = false;
     onAnswer(answer);
   } catch (e) {
-    panel = { label: "", words: "The model did not answer: " + (e.message || e), sources: "", thinking: false, error: true };
+    panel = {
+      label: "",
+      words: "The model did not answer: " + (e.message || e),
+      sources: "",
+      thinking: false,
+      error: true,
+    };
   } finally {
     busy = false;
     setControls(true);
@@ -511,24 +702,43 @@ async function speak(prompt, onAnswer) {
 function ready() {
   if (busy) return false;
   if (typeof window.chat !== "function") {
-    panel = { label: "", words: "chat() is missing. In index.html keep one of openrouter.js, ollama.js or webllm.js (with WebLLM, wait until it has loaded).", sources: "", thinking: false, error: true };
+    panel = {
+      label: "",
+      words:
+        "chat() is missing. In index.html keep one of openrouter.js, ollama.js or webllm.js (with WebLLM, wait until it has loaded).",
+      sources: "",
+      thinking: false,
+      error: true,
+    };
     return false;
   }
   return true;
 }
 
 function setControls(on) {
-  for (const el of [prevButton, nextButton, picker, storyButton, detailButton, askButton]) {
+  for (const el of [
+    prevButton,
+    nextButton,
+    picker,
+    storyButton,
+    detailButton,
+    askButton,
+  ]) {
     if (on) el.removeAttribute("disabled");
     else el.attribute("disabled", "");
   }
 }
 
 function sourceNames(keys) {
-  return [...new Set(keys)].map((k) => DB.meta.bibliografia[k] && DB.meta.bibliografia[k].rif).filter(Boolean).join("; ");
+  return [...new Set(keys)]
+    .map((k) => DB.meta.bibliografia[k] && DB.meta.bibliografia[k].rif)
+    .filter(Boolean)
+    .join("; ");
 }
 
 function rememberDetail(n, i) {
   seen[n] = [...new Set([...(seen[n] || []), i])];
-  try { localStorage.setItem("assisi-seen", JSON.stringify(seen)); } catch (e) {}
+  try {
+    localStorage.setItem("assisi-seen", JSON.stringify(seen));
+  } catch (e) {}
 }

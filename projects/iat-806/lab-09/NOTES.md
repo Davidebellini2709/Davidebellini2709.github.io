@@ -12,10 +12,9 @@ It is night in the Upper Basilica of Saint Francis in Assisi, Italy. Twenty-eigh
 
 ## Setup
 
-1. Put `index.html`, `sketch.js` and `assisi.json` in `lab-09/`, together with `style.css`, `openrouter.js`, `ollama.js` and `webllm.js` from the starter.
-2. In `index.html`, paste the key box from `story.html` where it says `<!-- KEY BOX -->`.
-3. Open with Live Server.
-4. To change where the model runs, keep one of the three `<script>` lines in `index.html`.
+1. Put `index.html`, `sketch.js` and `assisi.json` in `projects/iat-806/lab-09/`, together with `openrouter.js`, `ollama.js` and `webllm.js` from the starter. The page uses the site's own `style.css`.
+2. Open with Live Server and paste your OpenRouter key in the box at the top.
+3. To change where the model runs, keep one of the three `<script>` lines in `index.html`.
 
 **Photos.** By default, the photos load from Wikimedia Commons, where these photos of the frescoes are public domain. To use your own (more reliable, and they work offline with Ollama), put them in a `photos/` folder as `scene-01.jpg` … `scene-28.jpg`.
 
