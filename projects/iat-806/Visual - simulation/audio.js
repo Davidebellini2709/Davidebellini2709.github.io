@@ -1,5 +1,6 @@
 // CANOPY — audio.js
-// Listens to the track with the browser's Web Audio API. Every value is 0..1.
+// Plays the songs of the installation (CONFIG.tracks) and listens to them with the browser's Web Audio API.
+// Every reading is 0..1.
 //
 //   AUD.low / mid / high   energy of the three bands, each measured against its own recent range
 //   AUD.intensity          how intense the music is right now (fast to rise, slower to fall)
@@ -13,19 +14,18 @@
 // Levels are measured in decibels (the analyser already reports dB), relative to a range that adapts to the
 // track over about half a minute: quiet parts read low and full parts read high whatever the master volume.
 //
+// SONGS: AUD.start() plays the first one; AUD.change(+1 / -1) slows the current one down and fades it out
+// while the next (or previous) one fades in. Each file is downloaded whole and decoded, which works the
+// same in every browser and with any server.
 // HOLD (handtrack.js): AUD.setHold(h) slows the track down like a turntable being stopped by hand, closes
 // a low-pass filter and fades it out; at h = 1 the music stands still, and it starts again where it was.
 
 const AUD = {
-  mode: "sim",
-  snd: null,
-  mic: null,
+  mode: "none",
   ac: null,
   an: null,
   freq: null,
   prev: null,
-  srcNode: null,
-  stream: null,
   sens: 1,
   showHUD: false,
   low: 0,
@@ -46,13 +46,17 @@ const AUD = {
   _fluxAvg: 0.02,
   _lastHit: -1,
   _calm: 0,
-  _pp: 1,
   hold: 0,
   _hold: -1,
-  _heldPause: false,
+  _learnUntil: 8,
+  cur: 0,
+  voice: null,
+  busy: false,
+  bytes: {},
+  decoded: new Map(),
 
   ensureCtx() {
-    // created on the first click (browsers require a gesture)
+    // created inside the PLAY click (browsers require a gesture)
     if (!this.ac) {
       this.ac = new (window.AudioContext || window.webkitAudioContext)();
       this.an = this.ac.createAnalyser();
@@ -60,7 +64,7 @@ const AUD = {
       this.an.smoothingTimeConstant = 0.45;
       this.freq = new Uint8Array(this.an.frequencyBinCount);
       this.prev = new Uint8Array(this.an.frequencyBinCount);
-      // the played track goes through a filter and a volume (used by the hold), then to the speakers and the analyser
+      // songs → filter and volume (used by the hold) → speakers and analyser
       this.lp = this.ac.createBiquadFilter();
       this.lp.type = "lowpass";
       this.lp.frequency.value = 22000;
@@ -70,170 +74,136 @@ const AUD = {
       this.vol.connect(this.an);
       this.vol.connect(this.ac.destination);
     }
-    if (this.ac.state === "suspended" && !(this.snd && this.snd.paused))
-      this.ac.resume();
+    if (this.ac.state === "suspended") this.ac.resume();
   },
-  stopInputs() {
-    if (this.snd) {
-      this.snd.stop ? this.snd.stop() : this.snd.pause();
-      this.snd = null;
-    }
-    if (this.srcNode) {
-      try {
-        this.srcNode.disconnect();
-      } catch (e) {}
-      this.srcNode = null;
-    }
-    if (this.stream) {
-      this.stream.getTracks().forEach((t) => t.stop());
-      this.stream = null;
-    }
-    this.mic = null;
-    this._hold = -1;
-    this._heldPause = false;
+
+  // ---------- the songs ----------
+  track(i) {
+    const L = CONFIG.tracks;
+    return L[U.mod(i, L.length)];
   },
-  useSim() {
-    this.stopInputs();
-    this.mode = "sim";
-  },
-  useMic() {
-    this.ensureCtx();
-    this.stopInputs();
-    navigator.mediaDevices
-      .getUserMedia({ audio: true })
-      .then((st) => {
-        this.stream = st;
-        this.mic = true;
-        this.srcNode = this.ac.createMediaStreamSource(st);
-        this.srcNode.connect(this.an);
-        this.mode = "mic"; // analysed only, never played back
-      })
-      .catch(() => {
-        this.mode = "sim";
+  load(i, progress) {
+    // the bytes of a song, downloaded once
+    const file = this.track(i).file;
+    if (!this.bytes[file]) {
+      this.bytes[file] = fetch(file).then(async (r) => {
+        if (!r.ok)
+          throw new Error(r.status === 404 ? "missing" : "http " + r.status);
+        const total = +r.headers.get("content-length") || 0;
+        if (!r.body || !total || !progress) return r.arrayBuffer();
+        const rd = r.body.getReader(),
+          parts = [];
+        let got = 0; // read in pieces to show the progress
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          parts.push(value);
+          got += value.length;
+          progress(got / total);
+        }
+        const all = new Uint8Array(got);
+        let o = 0;
+        for (const p of parts) {
+          all.set(p, o);
+          o += p.length;
+        }
+        return all.buffer;
       });
+      this.bytes[file].catch(() => {
+        delete this.bytes[file];
+      });
+    }
+    return this.bytes[file];
   },
-  playElement(a) {
-    // an <audio> element: analysed and played
+  async decode(i, progress) {
+    // the playable sound; only the last two are kept in memory
+    const file = this.track(i).file;
+    if (this.decoded.has(file)) return this.decoded.get(file);
+    const b = await this.load(i, progress);
+    const buf = await this.ac.decodeAudioData(b.slice(0)); // a copy: decoding consumes the bytes
+    this.decoded.set(file, buf);
+    while (this.decoded.size > 2)
+      this.decoded.delete(this.decoded.keys().next().value);
+    return buf;
+  },
+  voiceFor(buf) {
+    // one playing song: source → its own volume → filter
+    const src = this.ac.createBufferSource(),
+      g = this.ac.createGain();
+    src.buffer = buf;
+    src.loop = true;
+    src.connect(g);
+    g.connect(this.lp);
+    src.playbackRate.value = Math.max(0, 1 - this.hold);
+    return { src, g };
+  },
+  async start(progress) {
+    // PLAY: the first song
     this.ensureCtx();
-    this.stopInputs();
-    a.preservesPitch = false;
-    a.webkitPreservesPitch = false; // slowed down it drops in pitch, like vinyl
-    this.srcNode = this.ac.createMediaElementSource(a);
-    this.srcNode.connect(this.lp);
-    this.snd = a;
+    const buf = await this.decode(0, progress);
+    this.voice = this.voiceFor(buf);
+    this.voice.src.start();
+    this.cur = 0;
     this.mode = "file";
+    this._hold = -1;
+    CONFIG.tracks.forEach((t, i) => {
+      if (i) this.load(i).catch(() => {});
+    }); // the others download in the background
   },
-  playBuffer(buf) {
-    // a whole decoded file (works the same in every browser)
-    this.ensureCtx();
-    this.stopInputs();
-    const ac = this.ac,
-      s = ac.createBufferSource();
-    s.buffer = buf;
-    s.loop = true;
-    s.connect(this.lp);
-    s.start();
-    this.srcNode = s;
-    this.mode = "file";
-    this.snd = {
-      paused: false,
-      node: s,
-      play() {
-        this.paused = false;
-        return ac.resume();
-      },
-      pause() {
-        this.paused = true;
-        ac.suspend();
-      },
-      stop() {
-        try {
-          s.stop();
-        } catch (e) {}
-        if (ac.state === "suspended") ac.resume();
-      },
-    };
-  },
-  useFile(f) {
-    // an audio file dropped on the canvas
-    if (!f || !(f.type || "").startsWith("audio")) return;
-    const a = new Audio(URL.createObjectURL(f));
-    a.loop = true;
-    this.playElement(a);
-    a.play();
+  async change(dir) {
+    // +1 next song, -1 previous one; returns the new song or throws
+    if (this.mode !== "file" || this.busy || CONFIG.tracks.length < 2)
+      return null;
+    this.busy = true;
+    try {
+      const i = U.mod(this.cur + dir, CONFIG.tracks.length);
+      const buf = await this.decode(i);
+      const now = this.ac.currentTime,
+        old = this.voice,
+        nv = this.voiceFor(buf);
+      if (old) {
+        // the old song winds down and fades out
+        old.src.playbackRate.setTargetAtTime(0.25, now, 0.25);
+        old.g.gain.setTargetAtTime(0, now, 0.18);
+        old.src.stop(now + 1.2);
+      }
+      nv.g.gain.setValueAtTime(0, now);
+      nv.g.gain.setTargetAtTime(1, now + 0.15, 0.35); // the new one fades in
+      nv.src.start(now + 0.1);
+      this.voice = nv;
+      this.cur = i;
+      this._hold = -1;
+      this._learnUntil = this.time + 6; // the levels learn the new song quickly
+      return this.track(i);
+    } finally {
+      this.busy = false;
+    }
   },
 
   // 0 = playing normally, 1 = standing still (hand closed in a fist)
   setHold(h) {
     this.hold = h;
-    if (!this.ac || this.mode !== "file" || Math.abs(h - this._hold) < 0.004)
-      return;
+    if (!this.voice || Math.abs(h - this._hold) < 0.004) return;
     this._hold = h;
-    const now = this.ac.currentTime,
-      rate = Math.max(0, 1 - h);
+    const now = this.ac.currentTime;
     this.lp.frequency.setTargetAtTime(22000 * Math.pow(0.012, h), now, 0.04); // 22 kHz → about 260 Hz
     this.vol.gain.setTargetAtTime(1 - U.sstep(0.7, 1, h), now, 0.05);
-    const s = this.snd;
-    if (s && s.node)
-      s.node.playbackRate.setTargetAtTime(rate, now, 0.03); // decoded track: true tape stop
-    else if (s) {
-      // <audio> element: it can't go below ~0.07
-      s.playbackRate = Math.max(0.07, rate);
-      if (h > 0.96 && !s.paused) {
-        s.pause();
-        this._heldPause = true;
-      } else if (h < 0.9 && this._heldPause) {
-        s.play();
-        this._heldPause = false;
-      }
-    }
+    this.voice.src.playbackRate.setTargetAtTime(Math.max(0, 1 - h), now, 0.03); // a true tape stop
   },
 
   // map a dB-like value into 0..1 against its own adaptive range
   adapt(name, v, dt) {
     const r = this.R[name] || (this.R[name] = { lo: v, hi: v + 0.05 });
-    const slow = (this.time < 8 ? 0.002 : 0.00015) * dt,
-      fast = (this.time < 8 ? 0.05 : 0.006) * dt; // remembers the last couple of minutes
+    const learn = this.time < this._learnUntil; // the first seconds of a song: learn its range quickly
+    const slow = (learn ? 0.002 : 0.00015) * dt,
+      fast = (learn ? 0.05 : 0.006) * dt; // then it remembers the last couple of minutes
     r.hi = v > r.hi ? U.lerp(r.hi, v, fast) : U.lerp(r.hi, v, slow);
     r.lo = v < r.lo ? U.lerp(r.lo, v, fast) : U.lerp(r.lo, v, slow);
     return U.clamp(((v - r.lo) / Math.max(0.2, r.hi - r.lo)) * this.sens);
   },
 
-  // built-in test track: 126 BPM techno structure, intro / build / drop / breakdown / build / drop...
-  sim(t) {
-    const beat = (t * 126) / 60,
-      ph = beat % 1,
-      sec = Math.floor(beat / 64) % 6,
-      prog = (beat % 64) / 64;
-    const S = ["intro", "build", "drop", "break", "build", "drop"][sec];
-    const kickOn = S === "build" || S === "drop";
-    const r = prog,
-      env = kickOn ? Math.pow(1 - ph, 4) : 0,
-      hat = Math.pow(1 - ((beat * 2) % 1), 6);
-    const n = () => (Math.random() - 0.5) * 0.04;
-    const L = {
-      intro: [0.35, 0.45, 0.45, 0.42],
-      build: [0.5 + 0.3 * r, 0.5 + 0.2 * r, 0.5 + 0.35 * r, 0.5 + 0.3 * r],
-      drop: [0.88, 0.72, 0.78, 0.88],
-      break: [0.25, 0.62, 0.32, 0.48],
-    }[S];
-    const hit = kickOn && ph < this._pp;
-    this._pp = ph;
-    for (let i = 0; i < 64; i++)
-      this.spec[i] = U.clamp(
-        (i < 10 ? L[0] * (0.5 + env) : i < 36 ? L[1] : L[2] * (0.4 + hat)) *
-          (0.6 + 0.6 * U.noise(i * 0.4, t * 3)),
-      );
-    return {
-      low: L[0] * (0.62 + 0.38 * env) + n(),
-      mid: L[1] + n(),
-      high: L[2] * (0.7 + 0.3 * hat) + n(),
-      full: L[3] + 0.05 * env + n(),
-      hit,
-    };
-  },
-
   analyse(dt) {
+    if (!this.an) return { low: 0, mid: 0, high: 0, full: 0, hit: false }; // before PLAY: silence
     this.an.getByteFrequencyData(this.freq);
     const fr = this.freq,
       hz = this.ac.sampleRate / this.an.fftSize;
@@ -269,8 +239,7 @@ const AUD = {
 
   update(dt) {
     this.time += dt / 60;
-    const raw =
-      this.mode === "sim" || !this.an ? this.sim(this.time) : this.analyse(dt);
+    const raw = this.analyse(dt);
     const lo = this.adapt("low", raw.low, dt),
       md = this.adapt("mid", raw.mid, dt),
       hi = this.adapt("high", raw.high, dt),
@@ -316,11 +285,15 @@ const AUD = {
   },
 
   hud(ctx, lines) {
-    // debug read-out, key H
+    // the sound readings, key H
     if (!this.showHUD) return;
     const bar = (v) => "█".repeat(Math.round(U.clamp(v) * 14)).padEnd(14, "·");
+    const song =
+      this.mode === "file"
+        ? `song ${this.cur + 1}/${CONFIG.tracks.length}`
+        : "no music yet";
     const rows = [
-      `CANOPY  src:${this.mode}  sens:${this.sens.toFixed(2)}  fps:${Math.round(frameRate())}`,
+      `CANOPY  ${song}  fps:${Math.round(frameRate())}`,
       `LOW       ${bar(this.low)}`,
       `MID       ${bar(this.mid)}`,
       `HIGH      ${bar(this.high)}`,
@@ -333,6 +306,7 @@ const AUD = {
       ...lines,
     ];
     ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.font = "11px monospace";
     ctx.textBaseline = "top";
     ctx.fillStyle = "rgba(4,10,8,0.62)";
