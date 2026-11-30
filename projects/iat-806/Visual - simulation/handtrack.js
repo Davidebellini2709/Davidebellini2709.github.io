@@ -1,19 +1,18 @@
 // CANOPY — handtrack.js
-// Optional: close your hand to hold time. Press G to switch it on, G again to switch it off.
+// Optional: hand gestures. Press G to switch it on, G again to switch it off.
 //
-//   The webcam watches the hand (either hand). The more it closes, the more everything slows down:
-//   the walk, the fog, the light, the animals, and the music, which drops in pitch like a record slowed
-//   by hand, gets muffled and fades. With a closed fist everything stands still, for as long as you keep it
-//   closed. Open the hand, or take it out of the picture, and everything starts again from where it was.
+//   HOLD TIME — close your hand. The more it closes, the more everything slows down: the walk, the fog, the
+//   light, the animals, and the music, which drops in pitch like a record slowed by hand, gets muffled and
+//   fades. With a closed fist everything stands still, for as long as you keep it closed. Open the hand, or
+//   take it out of the picture, and everything starts again from where it was.
 //   Head tracking (key C) keeps working while time is held: you can look around the frozen forest.
 //
-//   CHANGE SONG: a quick swipe of the OPEN hand across the picture. Left to right (as you see it) = next song,
-//   right to left = previous one. The hand has to travel about a fifth of the picture in just over half a
-//   second; slow movements do nothing.  Key H shows how far the last movement went against what is needed.
+//   NEXT SONG — thumb up, held for about half a second. Lower it before the next one.
 //
 //   How closed the hand is: for each finger, the distance from the wrist to the fingertip compared with
 //   the distance from the wrist to the knuckle (about 1.9 with an open hand, about 1 with a fist).
-//   Needs camera.js (the shared webcam and MediaPipe).
+//   The thumb up is recognised by MediaPipe's gesture model (Google), which also tells it apart from a fist.
+//   Needs camera.js (the shared webcam and MediaPipe). Key H shows what the camera sees.
 
 const HandTrack = {
   on: false,
@@ -25,12 +24,14 @@ const HandTrack = {
   target: 0,
   open: 1.8,
   fist: 1.1, // finger ratios for an open hand and a fist
-  swipe: { dist: 0.18, time: 600, pause: 1200 }, // how far (share of the picture), within how long (ms), wait after one
-  trail: [],
-  nextSwipe: 0,
-  lastDx: 0,
+  thumb: { hold: 500, score: 0.6, pause: 1500 }, // thumb up: how long (ms), how sure, wait after one
+  gesture: "",
+  score: 0,
+  thumbSince: 0,
+  armed: true,
+  nextSong: 0,
   MODEL:
-    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+    "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
 
   async toggle() {
     if (this.on) {
@@ -45,20 +46,23 @@ const HandTrack = {
     try {
       if (!this.lm) {
         Cam.say("loading hand tracking…");
-        this.lm = await Cam.tracker("HandLandmarker", this.MODEL, {
+        this.lm = await Cam.tracker("GestureRecognizer", this.MODEL, {
           numHands: 2,
-          minHandDetectionConfidence: 0.4,
-          minHandPresenceConfidence: 0.4,
-          minTrackingConfidence: 0.4,
+          minHandDetectionConfidence: 0.5,
+          minHandPresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5,
         });
-      } // keeps up with fast moves
+      }
       Cam.say("starting the camera…");
       await Cam.open("hand");
       if (!this.on) {
         Cam.close("hand");
         return;
       }
-      Cam.say("hand tracking on: close your hand to hold time", 3500);
+      Cam.say(
+        "hand on: close it to hold time, thumb up for the next song",
+        4000,
+      );
     } catch (e) {
       console.warn("Canopy hand tracking:", e);
       Cam.say(
@@ -92,22 +96,41 @@ const HandTrack = {
 
   // called every frame by the engine (with the real frame time, not the held one): sets Canopy.hold
   update(dt) {
+    const now = performance.now();
     if (this.on && this.lm && Cam.ready()) {
-      const now = performance.now();
-      if (now - this.last > 33) {
-        // about 30 readings a second, to catch fast swipes
+      if (now - this.last > 50) {
+        // about 20 readings a second
         this.last = now;
-        let hands = null;
+        let r = null;
         try {
-          hands = this.lm.detectForVideo(Cam.video, now).landmarks;
+          r = this.lm.recognizeForVideo(Cam.video, now);
         } catch (e) {}
-        if (hands && hands.length) {
-          const cl = hands.map((h) => this.closure(h));
-          this.closed = Math.max(...cl);
+        if (r && r.landmarks && r.landmarks.length) {
+          let closed = 0,
+            thumbUp = false;
+          this.gesture = "";
+          this.score = 0;
+          r.landmarks.forEach((L, i) => {
+            const g = (r.gestures[i] && r.gestures[i][0]) || {
+              categoryName: "None",
+              score: 0,
+            };
+            if (g.score > this.score) {
+              this.gesture = g.categoryName;
+              this.score = g.score;
+            }
+            if (g.categoryName === "Thumb_Up" && g.score > this.thumb.score)
+              thumbUp = true; // not a fist: doesn't hold time
+            else closed = Math.max(closed, this.closure(L));
+          });
+          this.closed = closed;
           this.lost = 0;
-          const k = cl.indexOf(Math.min(...cl)); // the most open hand is the one that can swipe
-          this.watchSwipe(hands[k], cl[k], now);
-        } else this.lost++; // a few lost readings don't break a swipe
+          this.watchThumb(thumbUp, now);
+        } else {
+          this.lost++;
+          this.gesture = "";
+          this.watchThumb(false, now);
+        }
       }
     } else this.lost = 99;
     // a relaxed, half-open hand does nothing; from there the hold follows how closed it is
@@ -117,39 +140,28 @@ const HandTrack = {
     if (Canopy.hold < 0.002) Canopy.hold = 0;
   },
 
-  // follows the centre of the hand and changes song on a quick sideways swipe.
-  // During a fast swipe the camera blurs the hand: some readings are lost and the fingers look half closed
-  // (the hand often turns while it moves), so the swipe only needs the hand to be open at some point of it.
-  watchSwipe(L, closed, now) {
-    if (Canopy.hold > 0.15) {
-      this.trail = [];
+  // thumb up held for half a second → next song; then the thumb has to come down before the next one
+  watchThumb(up, now) {
+    if (!up) {
+      this.thumbSince = 0;
+      if (!this.armed && now > this.nextSong) this.armed = true;
       return;
-    } // holding time with a fist: no swipes
-    const x = 1 - (L[0].x + L[5].x + L[9].x + L[13].x + L[17].x) / 5; // mirrored: as the viewer sees it
-    const T = this.trail;
-    T.push({ x, t: now, c: closed });
-    while (T.length && now - T[0].t > this.swipe.time) T.shift();
-    if (now < this.nextSwipe || T.length < 2) return;
-    let a = T[0],
-      open = false;
-    for (const p of T) {
-      if (Math.abs(x - p.x) > Math.abs(x - a.x)) a = p;
-      if (p.c < 0.45) open = true;
     }
-    const dx = x - a.x;
-    this.lastDx = dx;
-    if (open && Math.abs(dx) > this.swipe.dist) {
-      this.nextSwipe = now + this.swipe.pause;
-      this.trail = [];
-      Canopy.changeSong(dx > 0 ? 1 : -1);
+    if (!this.thumbSince) this.thumbSince = now;
+    if (this.armed && now - this.thumbSince > this.thumb.hold) {
+      this.armed = false;
+      this.nextSong = now + this.thumb.pause;
+      Canopy.changeSong(1);
     }
   },
   info() {
-    // a line for the sound readings (key H)
+    // a line for the readings (key H)
     if (!this.on) return "hand  off (G)";
-    return this.lost < 4
-      ? `hand  x ${(this.trail.length ? this.trail[this.trail.length - 1].x : 0).toFixed(2)}  closed ${this.closed.toFixed(2)}  swipe ${(this.lastDx || 0).toFixed(2)} / ${this.swipe.dist}`
-      : "hand  not seen";
+    if (this.lost >= 4) return "hand  not seen";
+    const held = this.thumbSince
+      ? Math.min(1, (performance.now() - this.thumbSince) / this.thumb.hold)
+      : 0;
+    return `hand  ${this.gesture || "—"} ${this.score.toFixed(2)}  closed ${this.closed.toFixed(2)}  thumb ${held.toFixed(2)}${this.armed ? "" : " (lower it)"}`;
   },
 
   badge(ctx, x, y) {
@@ -169,6 +181,18 @@ const HandTrack = {
       ctx.arc(x, y, 6, -Math.PI / 2, -Math.PI / 2 + U.TAU * Canopy.hold);
       ctx.closePath();
       ctx.fill();
+    }
+    if (this.thumbSince && this.armed) {
+      // the thumb up filling toward the next song
+      const k = Math.min(
+        1,
+        (performance.now() - this.thumbSince) / this.thumb.hold,
+      );
+      ctx.strokeStyle = "rgba(255,196,120,0.9)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 9, -Math.PI / 2, -Math.PI / 2 + U.TAU * k);
+      ctx.stroke();
     }
   },
 };

@@ -150,6 +150,17 @@ const AUD = {
       if (i) this.load(i).catch(() => {});
     }); // the others download in the background
   },
+  stop() {
+    // back to the PLAY screen: the song fades out in a moment
+    const v = this.voice;
+    this.voice = null;
+    this.mode = "none";
+    if (v) {
+      const now = this.ac.currentTime;
+      v.g.gain.setTargetAtTime(0, now, 0.12);
+      v.src.stop(now + 0.6);
+    }
+  },
   async change(dir) {
     // +1 next song, -1 previous one; returns the new song or throws
     if (this.mode !== "file" || this.busy || CONFIG.tracks.length < 2)

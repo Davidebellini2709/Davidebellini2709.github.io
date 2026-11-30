@@ -188,7 +188,15 @@ const Canopy = {
     ctx.fillText(c.text, height * 0.05, height * 0.94);
     ctx.restore();
   },
-  // a new song (from the hand swipe): a soft wave of light runs through the forest
+  // key P: stop the music and show the PLAY screen again; PLAY starts over from the first song, at dawn
+  toMenu() {
+    if (this.gate && this.gate.isConnected) return;
+    AUD.stop();
+    this.caption = null;
+    makeGate();
+    this.onReady();
+  },
+  // a new song (thumb up): a soft wave of light runs through the forest
   changeSong(dir) {
     AUD.change(dir)
       .then((tr) => {
@@ -436,6 +444,7 @@ function keyPressed() {
   if (!overCanvas()) return;
   const k = (key || "").toLowerCase();
   if (k === "f") toggleFullscreen();
+  if (k === "p") Canopy.toMenu();
   if (k === "h") AUD.showHUD = !AUD.showHUD;
   if (k === "c" && typeof HeadTrack !== "undefined") HeadTrack.toggle();
   if (k === "g" && typeof HandTrack !== "undefined") HandTrack.toggle();
