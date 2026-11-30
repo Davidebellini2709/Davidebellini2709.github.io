@@ -358,6 +358,7 @@ const Canopy = {
       `time of day  ${this.phaseLabel}  (${t.toFixed(0)} s)`,
       `rain ${w.rain.toFixed(2)}  fog ${w.fog.toFixed(2)}  haze ${w.haze.toFixed(2)}  sun ${sun.pow.toFixed(2)}`,
       `items ${list.length}  ${(this.layers.road && this.layers.road.label) || ""}`,
+      typeof HandTrack !== "undefined" ? HandTrack.info() : "",
     ]);
   },
 };

@@ -13,7 +13,7 @@ const CONFIG = {
   tracks: [
     {
       file: "liverpool-street-in-the-rain.mp3",
-      title: "Mall Grab — Liverpool Street In The Rain",
+      title: "Track 1",
     },
     { file: "track-2.mp3", title: "Track 2" },
     { file: "track-3.mp3", title: "Track 3" },

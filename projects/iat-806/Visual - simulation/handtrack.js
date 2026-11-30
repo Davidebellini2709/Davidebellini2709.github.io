@@ -8,8 +8,8 @@
 //   Head tracking (key C) keeps working while time is held: you can look around the frozen forest.
 //
 //   CHANGE SONG: a quick swipe of the OPEN hand across the picture. Left to right (as you see it) = next song,
-//   right to left = previous one. The hand has to travel about a quarter of the picture in under half a
-//   second; slow movements do nothing.
+//   right to left = previous one. The hand has to travel about a fifth of the picture in just over half a
+//   second; slow movements do nothing.  Key H shows how far the last movement went against what is needed.
 //
 //   How closed the hand is: for each finger, the distance from the wrist to the fingertip compared with
 //   the distance from the wrist to the knuckle (about 1.9 with an open hand, about 1 with a fist).
@@ -25,9 +25,10 @@ const HandTrack = {
   target: 0,
   open: 1.8,
   fist: 1.1, // finger ratios for an open hand and a fist
-  swipe: { dist: 0.25, time: 450, pause: 1200 }, // how far (share of the picture), how fast (ms), wait after one
+  swipe: { dist: 0.18, time: 600, pause: 1200 }, // how far (share of the picture), within how long (ms), wait after one
   trail: [],
   nextSwipe: 0,
+  lastDx: 0,
   MODEL:
     "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
 
@@ -46,8 +47,11 @@ const HandTrack = {
         Cam.say("loading hand tracking…");
         this.lm = await Cam.tracker("HandLandmarker", this.MODEL, {
           numHands: 2,
+          minHandDetectionConfidence: 0.4,
+          minHandPresenceConfidence: 0.4,
+          minTrackingConfidence: 0.4,
         });
-      }
+      } // keeps up with fast moves
       Cam.say("starting the camera…");
       await Cam.open("hand");
       if (!this.on) {
@@ -90,8 +94,8 @@ const HandTrack = {
   update(dt) {
     if (this.on && this.lm && Cam.ready()) {
       const now = performance.now();
-      if (now - this.last > 50) {
-        // about 20 readings a second
+      if (now - this.last > 33) {
+        // about 30 readings a second, to catch fast swipes
         this.last = now;
         let hands = null;
         try {
@@ -103,10 +107,7 @@ const HandTrack = {
           this.lost = 0;
           const k = cl.indexOf(Math.min(...cl)); // the most open hand is the one that can swipe
           this.watchSwipe(hands[k], cl[k], now);
-        } else {
-          this.lost++;
-          this.trail = [];
-        }
+        } else this.lost++; // a few lost readings don't break a swipe
       }
     } else this.lost = 99;
     // a relaxed, half-open hand does nothing; from there the hold follows how closed it is
@@ -116,23 +117,39 @@ const HandTrack = {
     if (Canopy.hold < 0.002) Canopy.hold = 0;
   },
 
-  // follows the centre of the open hand and changes song on a quick sideways swipe
+  // follows the centre of the hand and changes song on a quick sideways swipe.
+  // During a fast swipe the camera blurs the hand: some readings are lost and the fingers look half closed
+  // (the hand often turns while it moves), so the swipe only needs the hand to be open at some point of it.
   watchSwipe(L, closed, now) {
-    if (closed > 0.35 || Canopy.hold > 0.05) {
+    if (Canopy.hold > 0.15) {
       this.trail = [];
       return;
-    }
+    } // holding time with a fist: no swipes
     const x = 1 - (L[0].x + L[5].x + L[9].x + L[13].x + L[17].x) / 5; // mirrored: as the viewer sees it
     const T = this.trail;
-    T.push({ x, t: now });
+    T.push({ x, t: now, c: closed });
     while (T.length && now - T[0].t > this.swipe.time) T.shift();
-    if (now < this.nextSwipe || T.length < 3) return;
-    const dx = x - T[0].x;
-    if (Math.abs(dx) > this.swipe.dist) {
+    if (now < this.nextSwipe || T.length < 2) return;
+    let a = T[0],
+      open = false;
+    for (const p of T) {
+      if (Math.abs(x - p.x) > Math.abs(x - a.x)) a = p;
+      if (p.c < 0.45) open = true;
+    }
+    const dx = x - a.x;
+    this.lastDx = dx;
+    if (open && Math.abs(dx) > this.swipe.dist) {
       this.nextSwipe = now + this.swipe.pause;
       this.trail = [];
       Canopy.changeSong(dx > 0 ? 1 : -1);
     }
+  },
+  info() {
+    // a line for the sound readings (key H)
+    if (!this.on) return "hand  off (G)";
+    return this.lost < 4
+      ? `hand  x ${(this.trail.length ? this.trail[this.trail.length - 1].x : 0).toFixed(2)}  closed ${this.closed.toFixed(2)}  swipe ${(this.lastDx || 0).toFixed(2)} / ${this.swipe.dist}`
+      : "hand  not seen";
   },
 
   badge(ctx, x, y) {
