@@ -118,12 +118,14 @@ const Canopy = {
     const C = CONFIG.camera,
       cam = this.cam,
       I = AUD.intensity;
+    const pace = U.lerp(0.62, 1.5, AUD.tempo); // slow songs walk, fast songs hurry (the BPM)
     cam.speed = U.lerp(
       cam.speed,
-      C.walk + I * C.run + AUD.lift * C.surge,
+      (C.walk + I * C.run + AUD.lift * C.surge) * pace,
       0.03 * dt,
     );
-    const v = (cam.speed + AUD.kick * AUD.power * C.kickPush) * dt;
+    const step = 1 + 0.3 * I * Math.pow(1 - AUD.beat, 3); // a small push on every beat, like footsteps
+    const v = (cam.speed * step + AUD.kick * AUD.power * C.kickPush) * dt;
     const calm = 1 - Math.min(1, Math.abs(this.look) * 5); // while looking at a building the wandering stops
     const vxT =
       (U.noise(t * 0.06, 3.3) - 0.5) * 2 * C.wander * cam.speed * calm +
@@ -302,15 +304,16 @@ const Canopy = {
     };
     Sprites.update(P.amb, P.light);
 
+    const bob = -Math.cos(AUD.beat * U.TAU) * (0.006 + 0.022 * I); // the eye dips on each beat, like a step
     const c = {
       ctx,
       t,
-      dt,
+      dt: dt * U.lerp(0.8, 1.3, AUD.tempo),
       W: width,
       H: height,
       hz,
       f,
-      camH: 1.7 + Math.sin(t * 0.8) * 0.025,
+      camH: 1.7 + Math.sin(t * 0.8) * 0.02 + bob,
       P,
       wx: this.wx,
       sun,

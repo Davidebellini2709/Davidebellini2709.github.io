@@ -7,7 +7,8 @@
 //   take it out of the picture, and everything starts again from where it was.
 //   Head tracking (key C) keeps working while time is held: you can look around the frozen forest.
 //
-//   NEXT SONG — thumb up, held for about half a second. Lower it before the next one.
+//   NEXT SONG — thumb up, held for about half a second (lower it before the next one),
+//               or a slow clap: both hands apart in front of the camera, then palms together.
 //
 //   How closed the hand is: for each finger, the distance from the wrist to the fingertip compared with
 //   the distance from the wrist to the knuckle (about 1.9 with an open hand, about 1 with a fist).
@@ -30,6 +31,13 @@ const HandTrack = {
   thumbSince: 0,
   armed: true,
   nextSong: 0,
+  clap: { apart: 2.0, together: 1.0, within: 1500 }, // distances in hand sizes; ms from apart to together
+  apartAt: 0,
+  lastTwoAt: 0,
+  lastGap: 9,
+  mid: null,
+  gap: 0,
+  noHoldUntil: 0,
   MODEL:
     "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
 
@@ -123,8 +131,9 @@ const HandTrack = {
               thumbUp = true; // not a fist: doesn't hold time
             else closed = Math.max(closed, this.closure(L));
           });
-          this.closed = closed;
-          this.lost = 0;
+          this.watchClap(r.landmarks, now);
+          this.closed = now < this.noHoldUntil ? 0 : closed;
+          this.lost = 0; // hands meeting for a clap don't hold time
           this.watchThumb(thumbUp, now);
         } else {
           this.lost++;
@@ -148,12 +157,66 @@ const HandTrack = {
       return;
     }
     if (!this.thumbSince) this.thumbSince = now;
-    if (this.armed && now - this.thumbSince > this.thumb.hold) {
+    if (
+      this.armed &&
+      now - this.thumbSince > this.thumb.hold &&
+      now > this.nextSong
+    ) {
       this.armed = false;
       this.nextSong = now + this.thumb.pause;
       Canopy.changeSong(1);
     }
   },
+  // a slow clap: two hands seen apart, then together (or merging into one as the palms meet) → next song
+  watchClap(hands, now) {
+    const P = (L) => {
+      const c = { x: 0, y: 0 };
+      for (const k of [0, 5, 9, 13, 17]) {
+        c.x += (L[k].x * 1.33) / 5;
+        c.y += L[k].y / 5;
+      }
+      return c;
+    };
+    const size = (L) =>
+      Math.hypot((L[0].x - L[9].x) * 1.33, L[0].y - L[9].y) || 0.1;
+    if (hands.length >= 2) {
+      const a = P(hands[0]),
+        b = P(hands[1]),
+        s = (size(hands[0]) + size(hands[1])) / 2;
+      const gap = Math.hypot(a.x - b.x, a.y - b.y) / s;
+      this.gap = gap;
+      if (gap > this.clap.apart) this.apartAt = now;
+      if (gap < 2.6) this.noHoldUntil = now + 400;
+      if (
+        gap < this.clap.together &&
+        this.apartAt &&
+        now - this.apartAt < this.clap.within
+      )
+        this.clapped(now);
+      this.lastTwoAt = now;
+      this.lastGap = gap;
+      this.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, s };
+    } else if (
+      hands.length === 1 &&
+      this.mid &&
+      now - this.lastTwoAt < 300 &&
+      this.lastGap < 1.8 &&
+      this.apartAt &&
+      now - this.apartAt < this.clap.within
+    ) {
+      const c = P(hands[0]); // the two hands became one where they were meeting
+      if (Math.hypot(c.x - this.mid.x, c.y - this.mid.y) / this.mid.s < 1.2)
+        this.clapped(now);
+    }
+  },
+  clapped(now) {
+    this.apartAt = 0;
+    this.noHoldUntil = now + 600; // hands have to open again before the next clap
+    if (now < this.nextSong) return;
+    this.nextSong = now + this.thumb.pause;
+    Canopy.changeSong(1);
+  },
+
   info() {
     // a line for the readings (key H)
     if (!this.on) return "hand  off (G)";
@@ -161,7 +224,7 @@ const HandTrack = {
     const held = this.thumbSince
       ? Math.min(1, (performance.now() - this.thumbSince) / this.thumb.hold)
       : 0;
-    return `hand  ${this.gesture || "—"} ${this.score.toFixed(2)}  closed ${this.closed.toFixed(2)}  thumb ${held.toFixed(2)}${this.armed ? "" : " (lower it)"}`;
+    return `hand  ${this.gesture || "—"} ${this.score.toFixed(2)}  closed ${this.closed.toFixed(2)}  thumb ${held.toFixed(2)}${this.armed ? "" : " (lower it)"}  hands apart ${this.gap.toFixed(1)}`;
   },
 
   badge(ctx, x, y) {

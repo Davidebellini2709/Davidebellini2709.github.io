@@ -14,9 +14,14 @@
 // Levels are measured in decibels (the analyser already reports dB), relative to a range that adapts to the
 // track over about half a minute: quiet parts read low and full parts read high whatever the master volume.
 //
-// SONGS: AUD.start() plays the first one; AUD.change(+1 / -1) slows the current one down and fades it out
-// while the next (or previous) one fades in. Each file is downloaded whole and decoded, which works the
-// same in every browser and with any server.
+//   AUD.bpm, AUD.tempo     the tempo of the song, found by listening (120 until it is sure); tempo 0..1 from
+//                          about 85 to 165 BPM. The walk goes faster with faster songs.
+//   AUD.beat               where we are inside the beat, 0..1 (0 = on the beat): the footsteps follow it.
+//
+// SONGS: they all run on ONE time line, as if they were all playing together and the hand only chose which
+// one to hear: AUD.start() plays the first one from the beginning; AUD.change(+1 / -1) brings in the next
+// (or previous) one at the same point of the line, while the current one slows down and fades out.
+// Each file is downloaded whole and decoded, which works the same in every browser and with any server.
 // HOLD (handtrack.js): AUD.setHold(h) slows the track down like a turntable being stopped by hand, closes
 // a low-pass filter and fades it out; at h = 1 the music stands still, and it starts again where it was.
 
@@ -54,6 +59,15 @@ const AUD = {
   busy: false,
   bytes: {},
   decoded: new Map(),
+  line: 0,
+  _ctxT: 0,
+  _rate: 1, // the shared time line of the songs (seconds)
+  bpm: 120,
+  tempo: 0.44,
+  beat: 0,
+  _on: [],
+  _bpmT: 0,
+  _bpmVotes: [],
 
   ensureCtx() {
     // created inside the PLAY click (browsers require a gesture)
@@ -146,6 +160,9 @@ const AUD = {
     this.cur = 0;
     this.mode = "file";
     this._hold = -1;
+    this.line = 0;
+    this._ctxT = this.ac.currentTime;
+    this.resetTempo();
     CONFIG.tracks.forEach((t, i) => {
       if (i) this.load(i).catch(() => {});
     }); // the others download in the background
@@ -155,6 +172,7 @@ const AUD = {
     const v = this.voice;
     this.voice = null;
     this.mode = "none";
+    this.line = 0;
     if (v) {
       const now = this.ac.currentTime;
       v.g.gain.setTargetAtTime(0, now, 0.12);
@@ -180,11 +198,15 @@ const AUD = {
       }
       nv.g.gain.setValueAtTime(0, now);
       nv.g.gain.setTargetAtTime(1, now + 0.15, 0.35); // the new one fades in
-      nv.src.start(now + 0.1);
+      nv.src.start(
+        now + 0.1,
+        U.mod(this.line + 0.1 * this._rate, buf.duration),
+      ); // same point of the line
       this.voice = nv;
       this.cur = i;
       this._hold = -1;
       this._learnUntil = this.time + 6; // the levels learn the new song quickly
+      this.resetTempo();
       return this.track(i);
     } finally {
       this.busy = false;
@@ -194,6 +216,13 @@ const AUD = {
   // 0 = playing normally, 1 = standing still (hand closed in a fist)
   setHold(h) {
     this.hold = h;
+    if (this.voice) {
+      // the time line moves at the speed the song is playing
+      const now = this.ac.currentTime;
+      this.line += Math.max(0, now - this._ctxT) * this._rate;
+      this._ctxT = now;
+      this._rate = Math.max(0, 1 - h);
+    }
     if (!this.voice || Math.abs(h - this._hold) < 0.004) return;
     this._hold = h;
     const now = this.ac.currentTime;
@@ -211,6 +240,85 @@ const AUD = {
     r.hi = v > r.hi ? U.lerp(r.hi, v, fast) : U.lerp(r.hi, v, slow);
     r.lo = v < r.lo ? U.lerp(r.lo, v, fast) : U.lerp(r.lo, v, slow);
     return U.clamp(((v - r.lo) / Math.max(0.2, r.hi - r.lo)) * this.sens);
+  },
+
+  // ---------- tempo: autocorrelation of the onsets of the last 8 seconds ----------
+  resetTempo() {
+    this._on = [];
+    this._bpmVotes = [];
+    this._bpmFresh = true;
+  },
+  listenTempo(v) {
+    if (!this.voice || this.hold > 0.05) return; // while the hand holds the song the tempo is not real
+    const t = this.line,
+      O = this._on;
+    O.push(t, v);
+    while (O.length > 2 && t - O[0] > 8) O.splice(0, 2);
+    // the beat runs on its own and is pulled toward the kicks
+    if (this._lastLine !== undefined)
+      this.beat = U.mod(this.beat + ((t - this._lastLine) * this.bpm) / 60, 1);
+    this._lastLine = t;
+    if (t - this._bpmT > 0.5 && t - O[0] > 5) {
+      this._bpmT = t;
+      this.findTempo();
+    }
+  },
+  findTempo() {
+    const O = this._on,
+      R = 100,
+      t0 = O[O.length - 2] - 6,
+      n = 6 * R,
+      g = new Float32Array(n);
+    let j = 0; // resample the onsets on a regular 100 Hz grid
+    for (let i = 0; i < n; i++) {
+      const t = t0 + i / R;
+      while (j < O.length - 4 && O[j + 2] < t) j += 2;
+      g[i] = O[j + 1];
+    }
+    let m = 0;
+    for (let i = 0; i < n; i++) m += g[i];
+    m /= n;
+    for (let i = 0; i < n; i++) g[i] = Math.max(0, g[i] - m);
+    const ac = (L) => {
+      let s = 0;
+      for (let i = L; i < n; i++) s += g[i] * g[i - L];
+      return s / (n - L);
+    };
+    let best = 0,
+      bestL = 0,
+      sum = 0,
+      cnt = 0;
+    const sc = {};
+    for (let L = 33; L <= 88; L++) {
+      // 182 .. 68 BPM
+      const bpm = (60 * R) / L,
+        w = Math.exp(-0.5 * Math.pow(Math.log2(bpm / 122) / 0.6, 2)); // prefers usual dance tempi
+      const v = (ac(L) + 0.5 * ac(2 * L)) * w;
+      sc[L] = v;
+      sum += v;
+      cnt++;
+      if (v > best) {
+        best = v;
+        bestL = L;
+      }
+    }
+    if (!bestL || best < (1.6 * sum) / cnt) return; // not sure enough (a breakdown, no rhythm)
+    const a = sc[bestL - 1] || best,
+      c = sc[bestL + 1] || best,
+      d = a - 2 * best + c;
+    const L = bestL + (d < 0 ? (0.5 * (a - c)) / d : 0),
+      est = (60 * R) / L;
+    const V = this._bpmVotes;
+    V.push(est);
+    if (V.length > 5) V.shift();
+    const med = [...V].sort((x, y) => x - y)[V.length >> 1];
+    if (this._bpmFresh) {
+      if (V.length >= 2) {
+        this.bpm = med;
+        this._bpmFresh = false;
+      }
+    } else this.bpm = U.lerp(this.bpm, med, 0.35);
+    this.tempo = U.clamp((this.bpm - 85) / 80);
   },
 
   analyse(dt) {
@@ -231,7 +339,13 @@ const AUD = {
     let flux = 0;
     for (let i = k0; i <= k1; i++) flux += Math.max(0, fr[i] - this.prev[i]);
     flux /= (k1 - k0 + 1) * 255;
+    // onsets over the whole rhythm range (kick, snare, hats), for the tempo
+    let on = 0;
+    const o1 = Math.ceil(6000 / hz);
+    for (let i = k0; i <= o1; i++)
+      on += Math.max(0, fr[i] - this.prev[i]) * (i <= k1 ? 3 : 1);
     this.prev.set(fr);
+    this.listenTempo(on / ((o1 - k0 + 1) * 255));
     this._fluxAvg = U.lerp(this._fluxAvg, flux, 0.04 * dt);
     const hit =
       flux > this._fluxAvg * 1.7 + 0.012 && this.time - this._lastHit > 0.2;
@@ -263,7 +377,11 @@ const AUD = {
 
     // kicks (none while the hand holds everything still)
     this.hit = raw.hit && lo > 0.3 && this.hold < 0.5;
-    if (this.hit) this._lastHit = this.time;
+    if (this.hit) {
+      this._lastHit = this.time;
+      const e = this.beat > 0.5 ? this.beat - 1 : this.beat; // a kick close to the beat pulls the beat onto it
+      if (Math.abs(e) < 0.3) this.beat = U.mod(this.beat - e * 0.35, 1);
+    }
     this.kick = Math.max(this.kick * Math.pow(0.86, dt), this.hit ? 1 : 0);
     this._kp = Math.min(
       1.3,
@@ -301,7 +419,7 @@ const AUD = {
     const bar = (v) => "█".repeat(Math.round(U.clamp(v) * 14)).padEnd(14, "·");
     const song =
       this.mode === "file"
-        ? `song ${this.cur + 1}/${CONFIG.tracks.length}`
+        ? `song ${this.cur + 1}/${CONFIG.tracks.length}  ${this.line.toFixed(0)} s  ${this.bpm.toFixed(0)} BPM${this._bpmFresh ? "?" : ""}`
         : "no music yet";
     const rows = [
       `CANOPY  ${song}  fps:${Math.round(frameRate())}`,
