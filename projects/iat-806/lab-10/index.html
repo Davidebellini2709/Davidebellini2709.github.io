@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 10 — Davide Bellini</title>
+
+    <!-- Three folders deep, so three levels up to the stylesheet -->
+    <link rel="stylesheet" href="../../../style.css" />
+
+    <!-- p5.js, version 2.3.3. Every sketch page needs this line. -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
+
+    <!-- Your code. Keep this line last. -->
+    <!-- personalities.js has to load BEFORE sketch.js -->
+    <script src="personalities.js"></script>
+    <script src="sketch.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="../../../index.html">Davide Bellini</a>
+      <nav>
+        <a href="../../../index.html">Home</a>
+        <a href="../../index.html">Projects</a>
+      </nav>
+    </header>
+    <main>
+      <a class="back" href="../index.html">&larr; IAT 806</a>
+
+      <h1>Lab 10 — Winter Dungeon</h1>
+      <p class="tagline">
+        Little ghosts and demons haunting a dark castle dungeon on a winter
+        night.
+      </p>
+
+      <!-- The canvas p5 creates gets placed right here. -->
+      <div id="sketch-holder"></div>
+
+      <h2>Instructions:</h2>
+      <p>
+        Move the mouse near the creatures and they will chase it. Click near
+        them to scare them away. The first click also starts the music.
+      </p>
+
+      <h2>What I added:</h2>
+      <p>
+        A new state: after running away, the creatures get dizzy for a moment.
+        They stumble around with rolling eyes and stars over their head, then go
+        back to wandering.
+      </p>
+      <p>
+        A new personality: the green Teleporter. When it gets scared it doesn't
+        run away, it disappears and comes back in a random spot.
+      </p>
+
+      <p>
+        Pixel art and visuals made with Claude (AI). Music: "Pitch Black
+        Intrusion" from Castlevania: Dawn of Sorrow (which is also the main
+        inspiration for the whole project).
+      </p>
+    </main>
+
+    <footer>
+      <p><a href="../index.html">&larr; Back to IAT 806</a></p>
+    </footer>
+  </body>
+</html>
